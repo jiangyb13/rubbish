@@ -1,4 +1,4 @@
-"""Multi-process Ascend inference for cross_pair_fn JSONL records."""
+"""Multi-process Ascend inference for local/S3 face directories or JSONL records."""
 import argparse
 import heapq
 import io
@@ -165,12 +165,213 @@ def merge_outputs(shards, destination, expected):
     return {'records': rows, 'images': images, 'scored': images-failures, 'failed': failures}
 
 
+IMAGE_EXTENSIONS = {'.jpg', '.jpeg', '.png', '.bmp', '.webp', '.tif', '.tiff'}
+
+
+def make_s3_client(args):
+    import boto3
+    from botocore.config import Config
+    return boto3.session.Session(profile_name=args.s3_profile).client(
+        's3', endpoint_url=args.s3_endpoint, region_name=args.s3_region,
+        config=Config(max_pool_connections=args.io_workers, connect_timeout=15, read_timeout=60,
+                      retries={'max_attempts': 3, 'mode': 'standard'},
+                      s3={'addressing_style': args.s3_addressing_style}))
+
+
+def download_s3_directory(source, root, client, workers):
+    """Mirror the prefix contents into root, completing all downloads before scoring."""
+    s3_location(source, 'validation.jpg')
+    parsed = urlsplit(source)
+    prefix = parsed.path.lstrip('/').rstrip('/')
+    prefix = prefix + '/' if prefix else ''
+    root = Path(root).resolve()
+    root.mkdir(parents=True, exist_ok=True)
+
+    def download(obj):
+        relative = obj['Key'][len(prefix):]
+        # Object names must not escape the requested local root (including symlinks).
+        s3_location(source, relative)
+        destination = root / relative
+        if not destination.resolve().is_relative_to(root):
+            raise ValueError(f'Object escapes local root: {relative}')
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        fd, temp = tempfile.mkstemp(prefix='.clib-download-', dir=destination.parent)
+        os.close(fd)
+        try:
+            # Bind the download to the listed object version using ETag.
+            options = {'IfMatch': obj['ETag']} if obj.get('ETag') else {}
+            body = client.get_object(Bucket=parsed.netloc, Key=obj['Key'], **options)['Body']
+            try:
+                with open(temp, 'wb') as dst:
+                    while True:
+                        chunk = body.read(1024 * 1024)
+                        if not chunk:
+                            break
+                        dst.write(chunk)
+            finally:
+                body.close()
+            if os.path.getsize(temp) != obj['Size']:
+                raise IOError(f'Download size mismatch: {relative}')
+            os.replace(temp, destination)
+        finally:
+            if os.path.exists(temp):
+                os.unlink(temp)
+        return relative
+
+    count = 0
+    with ThreadPoolExecutor(workers) as pool:
+        for page in client.get_paginator('list_objects_v2').paginate(Bucket=parsed.netloc, Prefix=prefix):
+            objects = [obj for obj in page.get('Contents', []) if not obj['Key'].endswith('/')]
+            for _ in pool.map(download, objects):
+                count += 1
+            print(f'Downloaded {count} S3 files to {root}', flush=True)
+    if not count:
+        raise ValueError(f'No files found under {source}')
+    return count
+
+
+def discover_people(root):
+    """Match root/video-group/part/video/person_clusters/person/face_white/."""
+    root = Path(root).resolve()
+    people = []
+    for folder in sorted(root.glob('*/*/*/person_clusters/*/face_white')):
+        if not folder.is_dir():
+            continue
+        if not folder.resolve().is_relative_to(root):
+            raise ValueError(f'Face directory escapes root: {folder}')
+        images = []
+        for path in sorted(folder.rglob('*')):
+            if path.is_file() and path.suffix.lower() in IMAGE_EXTENSIONS:
+                if not path.resolve().is_relative_to(root):
+                    raise ValueError(f'Image escapes root: {path}')
+                images.append(path.relative_to(root).as_posix())
+        people.append((folder.parent.relative_to(root).as_posix(), images))
+    return people
+
+
+def score_person(root, person, paths, args, scorer, pool):
+    root = Path(root)
+    destination = root / person / args.result_name
+    if destination.exists() and not args.overwrite:
+        raise FileExistsError(f'{destination}; use --overwrite to replace existing scores')
+
+    def read(relative):
+        try:
+            return scorer.decode((root / relative).read_bytes()), None
+        except Exception as exc:
+            return None, f'{type(exc).__name__}: {exc}'
+
+    failures = 0
+    fd, temporary = tempfile.mkstemp(prefix='.clib-scores-', dir=destination.parent)
+    try:
+        with os.fdopen(fd, 'w', encoding='utf-8') as out:
+            for offset in range(0, len(paths), args.batch_size):
+                batch = paths[offset:offset + args.batch_size]
+                decoded = list(pool.map(read, batch))
+                tensors = [tensor for tensor, error in decoded if error is None]
+                scores = iter(scorer.score(tensors) if tensors else [])
+                for relative, (_, error) in zip(batch, decoded):
+                    row = {'image_path': relative, 'quality_score': None if error else next(scores), 'error': error}
+                    failures += error is not None
+                    out.write(json.dumps(row, ensure_ascii=False, allow_nan=False) + '\n')
+        if args.overwrite:
+            os.replace(temporary, destination)
+        else:
+            os.link(temporary, destination)
+        return {'person': person, 'images': len(paths), 'failed': failures}
+    finally:
+        if os.path.exists(temporary):
+            os.unlink(temporary)
+
+
+def directory_worker(args, device_id, root, jobs, report_path):
+    scorer = Scorer(args, device_id)
+    with ThreadPoolExecutor(args.io_workers) as pool, open(report_path, 'w', encoding='utf-8') as out:
+        for person, paths in jobs:
+            report = score_person(root, person, paths, args, scorer, pool)
+            out.write(json.dumps(report, ensure_ascii=False) + '\n')
+            out.flush()
+            print(f'NPU {device_id} PID {os.getpid()}: {person}: '
+                  f"{report['images']} images, {report['failed']} failed", flush=True)
+
+
+def run_directory(args, ids):
+    if args.source.startswith('s3://'):
+        if args.local_dir is None:
+            raise ValueError('--local-dir is required for an S3 source')
+        root = args.local_dir.expanduser().resolve()
+        client = make_s3_client(args)
+        try:
+            download_s3_directory(args.source, root, client, args.io_workers)
+        finally:
+            client.close()
+    else:
+        if '://' in args.source:
+            raise ValueError('--source must be a local directory or s3:// URL')
+        root = Path(args.source).expanduser().resolve()
+    if not root.is_dir():
+        raise FileNotFoundError(f'Local root not found: {root}')
+    people = discover_people(root)
+    if not people:
+        raise ValueError(f'No */*/*/person_clusters/*/face_white directories found under {root}')
+    for person, _ in people:
+        output = root / person / args.result_name
+        if output.exists() and not args.overwrite:
+            raise FileExistsError(f'{output}; use --overwrite to replace existing scores')
+    # Spread workers across cards first, then place additional workers on each card.
+    devices = ids * args.processes_per_npu
+    active = min(len(people), len(devices))
+    jobs, loads = [[] for _ in range(active)], [0] * active
+    for person, paths in sorted(people, key=lambda item: len(item[1]), reverse=True):
+        target = min(range(active), key=lambda i: (loads[i], len(jobs[i])))
+        jobs[target].append((person, paths))
+        loads[target] += len(paths)
+    print(f'Root: {root}; people: {len(people)}; images: {sum(loads)}; workers: {active}', flush=True)
+    ctx = mp.get_context('spawn')
+    with tempfile.TemporaryDirectory(prefix='.clib-workers-', dir=root) as tmp:
+        reports = [Path(tmp)/f'{i}.jsonl' for i in range(active)]
+        processes = []
+        try:
+            for i in range(active):
+                process = ctx.Process(target=directory_worker, args=(args, devices[i], root, jobs[i], reports[i]))
+                process.start()
+                processes.append(process)
+            while any(p.is_alive() for p in processes):
+                if any(p.exitcode not in (None, 0) for p in processes):
+                    raise RuntimeError('NPU worker failed; completed person JSONL files remain on disk')
+                time.sleep(.5)
+            if any(p.exitcode != 0 for p in processes):
+                raise RuntimeError('NPU worker failed; completed person JSONL files remain on disk')
+        finally:
+            for process in processes:
+                if process.is_alive():
+                    process.terminate()
+            for process in processes:
+                process.join()
+        totals = dict(people=0, images=0, failed=0)
+        for report in reports:
+            for line in report.read_text(encoding='utf-8').splitlines():
+                row = json.loads(line)
+                totals['people'] += 1
+                totals['images'] += row['images']
+                totals['failed'] += row['failed']
+        if totals['people'] != len(people) or totals['images'] != sum(loads):
+            raise RuntimeError('Worker reports are incomplete')
+        print(json.dumps(dict(totals, scored=totals['images']-totals['failed'], root=str(root)), ensure_ascii=False), flush=True)
+        if totals['failed']:
+            raise SystemExit(2)
+
+
 def main():
     weights = Path(__file__).resolve().parent.parent / 'pretrained_models/CLIB-FIQA'
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--input-jsonl', type=Path, required=True)
-    parser.add_argument('--output-jsonl', type=Path, required=True)
-    parser.add_argument('--s3-root', required=True)
+    parser.add_argument('--source', help='Local ref_imgs_crop directory or s3://bucket/prefix/ref_imgs_crop/')
+    parser.add_argument('--local-dir', type=Path, help='Exact local root for the downloaded S3 prefix contents')
+    parser.add_argument('--result-name', default='clib_scores.jsonl')
+    parser.add_argument('--overwrite', action='store_true', help='Replace existing per-person scores')
+    parser.add_argument('--input-jsonl', type=Path)
+    parser.add_argument('--output-jsonl', type=Path)
+    parser.add_argument('--s3-root')
     parser.add_argument('--num-npus', type=int, required=True)
     parser.add_argument('--processes-per-npu', type=int, default=1)
     parser.add_argument('--npu-ids', help='Optional comma-separated logical device IDs, e.g. 0,2,4,6')
@@ -191,6 +392,18 @@ def main():
     ids = list(range(args.num_npus)) if args.npu_ids is None else [int(v) for v in args.npu_ids.split(',')]
     if len(ids) != args.num_npus or len(set(ids)) != len(ids) or min(ids) < 0:
         parser.error('--npu-ids must contain num-npus distinct nonnegative device IDs')
+    if args.source:
+        if args.input_jsonl or args.output_jsonl or args.s3_root:
+            parser.error('--source directory mode cannot be combined with JSONL mode arguments')
+        if Path(args.result_name).name != args.result_name or not args.result_name.endswith('.jsonl') or '\\' in args.result_name:
+            parser.error('--result-name must be a plain .jsonl filename')
+        for p in (Path(args.clip_model), Path(args.weights)):
+            if not p.is_file():
+                parser.error(f'File not found: {p}')
+        run_directory(args, ids)
+        return
+    if not args.input_jsonl or not args.output_jsonl or not args.s3_root:
+        parser.error('Use --source, or supply --input-jsonl, --output-jsonl and --s3-root')
     s3_location(args.s3_root, 'validation.jpg')
     if args.output_jsonl.exists():
         parser.error('Output already exists; choose a new output path')
