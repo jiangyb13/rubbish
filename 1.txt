@@ -168,66 +168,23 @@ def merge_outputs(shards, destination, expected):
 IMAGE_EXTENSIONS = {'.jpg', '.jpeg', '.png', '.bmp', '.webp', '.tif', '.tiff'}
 
 
-def make_s3_client(args):
-    import boto3
-    from botocore.config import Config
-    return boto3.session.Session(profile_name=args.s3_profile).client(
-        's3', endpoint_url=args.s3_endpoint, region_name=args.s3_region,
-        config=Config(max_pool_connections=args.io_workers, connect_timeout=15, read_timeout=60,
-                      retries={'max_attempts': 3, 'mode': 'standard'},
-                      s3={'addressing_style': args.s3_addressing_style}))
-
-
-def download_s3_directory(source, root, client, workers):
-    """Mirror the prefix contents into root, completing all downloads before scoring."""
-    s3_location(source, 'validation.jpg')
+def download_s3_directory(source, root, workers):
+    """Download a remote directory with MoXing before starting NPU workers."""
     parsed = urlsplit(source)
-    prefix = parsed.path.lstrip('/').rstrip('/')
-    prefix = prefix + '/' if prefix else ''
-    root = Path(root).resolve()
+    if parsed.scheme not in ('s3', 'obs') or not parsed.netloc or parsed.query or parsed.fragment:
+        raise ValueError('Remote root must be s3://bucket/prefix or obs://bucket/prefix')
+    if any(part in ('.', '..') for part in parsed.path.split('/')):
+        raise ValueError('Remote root must not contain . or .. path components')
+    try:
+        import moxing as mox
+    except ImportError as exc:
+        raise RuntimeError('Remote directory transfer requires moxing in the current environment') from exc
+    root = Path(root).expanduser().resolve()
     root.mkdir(parents=True, exist_ok=True)
-
-    def download(obj):
-        relative = obj['Key'][len(prefix):]
-        # Object names must not escape the requested local root (including symlinks).
-        s3_location(source, relative)
-        destination = root / relative
-        if not destination.resolve().is_relative_to(root):
-            raise ValueError(f'Object escapes local root: {relative}')
-        destination.parent.mkdir(parents=True, exist_ok=True)
-        fd, temp = tempfile.mkstemp(prefix='.clib-download-', dir=destination.parent)
-        os.close(fd)
-        try:
-            # Bind the download to the listed object version using ETag.
-            options = {'IfMatch': obj['ETag']} if obj.get('ETag') else {}
-            body = client.get_object(Bucket=parsed.netloc, Key=obj['Key'], **options)['Body']
-            try:
-                with open(temp, 'wb') as dst:
-                    while True:
-                        chunk = body.read(1024 * 1024)
-                        if not chunk:
-                            break
-                        dst.write(chunk)
-            finally:
-                body.close()
-            if os.path.getsize(temp) != obj['Size']:
-                raise IOError(f'Download size mismatch: {relative}')
-            os.replace(temp, destination)
-        finally:
-            if os.path.exists(temp):
-                os.unlink(temp)
-        return relative
-
-    count = 0
-    with ThreadPoolExecutor(workers) as pool:
-        for page in client.get_paginator('list_objects_v2').paginate(Bucket=parsed.netloc, Prefix=prefix):
-            objects = [obj for obj in page.get('Contents', []) if not obj['Key'].endswith('/')]
-            for _ in pool.map(download, objects):
-                count += 1
-            print(f'Downloaded {count} S3 files to {root}', flush=True)
-    if not count:
-        raise ValueError(f'No files found under {source}')
-    return count
+    print(f'Downloading with MoXing: {source} -> {root}', flush=True)
+    # Blocking call: inference starts only after the whole directory is copied.
+    mox.file.copy_parallel(src_url=source, dst_url=str(root), threads=workers)
+    print(f'MoXing download completed: {root}', flush=True)
 
 
 def discover_people(root):
@@ -296,18 +253,14 @@ def directory_worker(args, device_id, root, jobs, report_path):
 
 
 def run_directory(args, ids):
-    if args.source.startswith('s3://'):
+    if args.source.startswith(('s3://', 'obs://')):
         if args.local_dir is None:
-            raise ValueError('--local-dir is required for an S3 source')
+            raise ValueError('--local-dir is required for an S3/OBS source')
         root = args.local_dir.expanduser().resolve()
-        client = make_s3_client(args)
-        try:
-            download_s3_directory(args.source, root, client, args.io_workers)
-        finally:
-            client.close()
+        download_s3_directory(args.source, root, args.io_workers)
     else:
         if '://' in args.source:
-            raise ValueError('--source must be a local directory or s3:// URL')
+            raise ValueError('--source must be a local directory, s3:// URL or obs:// URL')
         root = Path(args.source).expanduser().resolve()
     if not root.is_dir():
         raise FileNotFoundError(f'Local root not found: {root}')
@@ -365,7 +318,7 @@ def run_directory(args, ids):
 def main():
     weights = Path(__file__).resolve().parent.parent / 'pretrained_models/CLIB-FIQA'
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--source', help='Local ref_imgs_crop directory or s3://bucket/prefix/ref_imgs_crop/')
+    parser.add_argument('--source', help='Local ref_imgs_crop directory or s3:// / obs:// directory (MoXing transfer)')
     parser.add_argument('--local-dir', type=Path, help='Exact local root for the downloaded S3 prefix contents')
     parser.add_argument('--result-name', default='clib_scores.jsonl')
     parser.add_argument('--overwrite', action='store_true', help='Replace existing per-person scores')
