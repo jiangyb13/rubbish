@@ -1,7 +1,1 @@
-Traceback (most recent call last):
-  File "/home/ma-user/modelarts/user-job-dir/HUAWEI_CrossPairDataset-main/scripts/modelarts_obs.py", line 248, in execute_locked
-    plan = zip_input.archive_plan(rows, args.data_url, client) if input_format == 'zip' else None
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/ma-user/modelarts/user-job-dir/HUAWEI_CrossPairDataset-main/scripts/modelarts_zip.py", line 93, in archive_plan
-    raise ValueError(f'Part {part}: expected one ZIP, found {len(choices)}: {sorted(choices)}')
-ValueError: Part 994: expected one ZIP, found 0: []
+/data/huanan/code/jwx1416454/pretrained_models/OFIQ_Pytorch/OFIQ_Pytorch/SHA256SUMS
