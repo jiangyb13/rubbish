@@ -1,30 +1,19 @@
-TransNetV2 chunks:   0%|          | 0/30 [00:00<?, ?it/s][A
-TransNetV2 chunks:   0%|          | 0/30 [00:00<?, ?it/s]
-
-Stage 1 videos:   0%|          | 0/1 [00:00<?, ?it/s]
 Traceback (most recent call last):
-  File "/data/huanan/code/jwx1416454/20261213/HUAWEI_CrossPairDataset-main/main.py", line 170, in <module>
-    mainForShotDetection()
-  File "/data/huanan/code/jwx1416454/20261213/HUAWEI_CrossPairDataset-main/main.py", line 102, in mainForShotDetection
-    pipeline.process_all()
-  File "/data/huanan/code/jwx1416454/20261213/HUAWEI_CrossPairDataset-main/utils/shot_detection.py", line 534, in process_all
-    rows.extend(self.process_video(unit))
-                ^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/data/huanan/code/jwx1416454/20261213/HUAWEI_CrossPairDataset-main/utils/shot_detection.py", line 505, in process_video
-    raw_rows = self._raw_shots(unit, run_dir)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/data/huanan/code/jwx1416454/20261213/HUAWEI_CrossPairDataset-main/utils/shot_detection.py", line 456, in _raw_shots
-    scenes, frame_scores, fps = self._get_wrapper().predict_video(unit['video_path'])
-                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/data/huanan/code/jwx1416454/20261213/HUAWEI_CrossPairDataset-main/utils/shot_detection.py", line 167, in predict_video
-    frames_np = vr.get_batch(indices).asnumpy()
-                ^^^^^^^^^^^^^^^^^^^^^
-  File "/home/ma-user/anaconda3/envs/PyTorch-2.9.0/lib/python3.11/site-packages/decord/video_reader.py", line 175, in get_batch
-    arr = _CAPI_VideoReaderGetBatch(self._handle, indices)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/ma-user/anaconda3/envs/PyTorch-2.9.0/lib/python3.11/site-packages/decord/_ffi/_ctypes/function.py", line 173, in __call__
-    check_call(_LIB.DECORDFuncCall(
-  File "/home/ma-user/anaconda3/envs/PyTorch-2.9.0/lib/python3.11/site-packages/decord/_ffi/base.py", line 160, in check_call
-    raise DECORDError(err_str)
-decord._ffi.base.DECORDError: [16:02:10] /project/src/video/ffmpeg/threaded_decoder.cc:292: [16:02:10] /project/src/video/ffmpeg/threaded_decoder.cc:218: Check failed: avcodec_send_packet(dec_ctx_.get(), pkt.get()) >= 0 (-11 vs. 0) Thread worker: Error sending packet.
-[ERROR] 2026-12-13-16:02:12 (PID:223957, Device:0, RankID:-1) ERR99999 UNKNOWN applicaiton exception
+  File "/data/huanan/code/jwx1416454/20261213/HUAWEI_CrossPairDataset-main/scripts/modelarts_obs.py", line 268, in execute_locked
+    client.copy(remote + '/layout.json', str(contract_path))
+  File "/home/ma-user/anaconda3/envs/PyTorch-2.6.0/lib/python3.11/site-packages/moxing/framework/util/runtime.py", line 319, in wrapped_func
+    return func(*args, **kwargs)  # not recording
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ma-user/anaconda3/envs/PyTorch-2.6.0/lib/python3.11/site-packages/moxing/framework/file/file_io.py", line 456, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ma-user/anaconda3/envs/PyTorch-2.6.0/lib/python3.11/site-packages/moxing/framework/file/file_io.py", line 2900, in copy
+    _download_obs(src_bucket_name, src_object_key, dst_object_key, attach_crc64)
+  File "/home/ma-user/anaconda3/envs/PyTorch-2.6.0/lib/python3.11/site-packages/moxing/framework/file/file_io.py", line 3076, in _download_obs
+    _download_obs_by_stream(bucket_name, object_key, local_file, attach_crc64)
+  File "/home/ma-user/anaconda3/envs/PyTorch-2.6.0/lib/python3.11/site-packages/moxing/framework/file/file_io.py", line 3098, in _download_obs_by_stream
+    resp = _retryable_call('getObject', bucket_name, object_key, loadStreamInMemory=False, check_response_not_none=True,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ma-user/anaconda3/envs/PyTorch-2.6.0/lib/python3.11/site-packages/moxing/framework/file/file_io.py", line 917, in _retryable_call
+    raise MoxFileNotExistsException(resp, 'file or directory or bucket not found.')
+moxing.framework.file.file_io.MoxFileNotExistsException: [Errno {'status': 404, 'reason': 'Not Found', 'errorCode': 'NoSuchKey', 'errorMessage': 'The specified key does not exist.', 'body': '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Error><Code>NoSuchKey</Code><Message>The specified key does not exist.</Message><RequestId>000001A26E8C1F5744C8C8FEC64D7F59</RequestId><HostId>hrOb+PvWko4K/+KtPGgj1wVfU3g6CK2HfyNGpypXngNXfy9efvHbjawI/WajsQa8</HostId><Key>code/jwx1416454/20261213/crosspair-results/run001/single-node-tests/910b-test001/node-00000-of-00001/layout.json</Key></Error>', 'requestId': '000001A26E8C1F5744C8C8FEC64D7F59', 'hostId': 'hrOb+PvWko4K/+KtPGgj1wVfU3g6CK2HfyNGpypXngNXfy9efvHbjawI/WajsQa8', 'header': [('date', 'Sun, 13 Dec 2026 08:36:46 GMT'), ('content-type', 'application/xml'), ('content-length', '403'), ('connection', 'close'), ('x-reserved', 'amazon, aws and amazon web services are trademarks or registered trademarks of Amazon Technologies, Inc'), ('request-id', '000001A26E8C1F5744C8C8FEC64D7F59'), ('id-2', '36AAAQAAEAABAAAQAAEAABAAAQAAEAABAAAaI=AAAAAAAAAAAAAAAAAAAAAAAAAA')]}] file or directory or bucket not found.
