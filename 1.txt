@@ -1,19 +1,107 @@
-Traceback (most recent call last):
-  File "/data/huanan/code/jwx1416454/20261213/HUAWEI_CrossPairDataset-main/scripts/modelarts_obs.py", line 268, in execute_locked
-    client.copy(remote + '/layout.json', str(contract_path))
-  File "/home/ma-user/anaconda3/envs/PyTorch-2.6.0/lib/python3.11/site-packages/moxing/framework/util/runtime.py", line 319, in wrapped_func
-    return func(*args, **kwargs)  # not recording
-           ^^^^^^^^^^^^^^^^^^^^^
-  File "/home/ma-user/anaconda3/envs/PyTorch-2.6.0/lib/python3.11/site-packages/moxing/framework/file/file_io.py", line 456, in wrapper
-    return func(*args, **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^
-  File "/home/ma-user/anaconda3/envs/PyTorch-2.6.0/lib/python3.11/site-packages/moxing/framework/file/file_io.py", line 2900, in copy
-    _download_obs(src_bucket_name, src_object_key, dst_object_key, attach_crc64)
-  File "/home/ma-user/anaconda3/envs/PyTorch-2.6.0/lib/python3.11/site-packages/moxing/framework/file/file_io.py", line 3076, in _download_obs
-    _download_obs_by_stream(bucket_name, object_key, local_file, attach_crc64)
-  File "/home/ma-user/anaconda3/envs/PyTorch-2.6.0/lib/python3.11/site-packages/moxing/framework/file/file_io.py", line 3098, in _download_obs_by_stream
-    resp = _retryable_call('getObject', bucket_name, object_key, loadStreamInMemory=False, check_response_not_none=True,
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/ma-user/anaconda3/envs/PyTorch-2.6.0/lib/python3.11/site-packages/moxing/framework/file/file_io.py", line 917, in _retryable_call
-    raise MoxFileNotExistsException(resp, 'file or directory or bucket not found.')
-moxing.framework.file.file_io.MoxFileNotExistsException: [Errno {'status': 404, 'reason': 'Not Found', 'errorCode': 'NoSuchKey', 'errorMessage': 'The specified key does not exist.', 'body': '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Error><Code>NoSuchKey</Code><Message>The specified key does not exist.</Message><RequestId>000001A26E8C1F5744C8C8FEC64D7F59</RequestId><HostId>hrOb+PvWko4K/+KtPGgj1wVfU3g6CK2HfyNGpypXngNXfy9efvHbjawI/WajsQa8</HostId><Key>code/jwx1416454/20261213/crosspair-results/run001/single-node-tests/910b-test001/node-00000-of-00001/layout.json</Key></Error>', 'requestId': '000001A26E8C1F5744C8C8FEC64D7F59', 'hostId': 'hrOb+PvWko4K/+KtPGgj1wVfU3g6CK2HfyNGpypXngNXfy9efvHbjawI/WajsQa8', 'header': [('date', 'Sun, 13 Dec 2026 08:36:46 GMT'), ('content-type', 'application/xml'), ('content-length', '403'), ('connection', 'close'), ('x-reserved', 'amazon, aws and amazon web services are trademarks or registered trademarks of Amazon Technologies, Inc'), ('request-id', '000001A26E8C1F5744C8C8FEC64D7F59'), ('id-2', '36AAAQAAEAABAAAQAAEAABAAAQAAEAABAAAaI=AAAAAAAAAAAAAAAAAAAAAAAAAA')]}] file or directory or bucket not found.
+="2026-12-13T17:19:20+08:00" level=info msg="obs download complete, successful: 6, failed: 0, skipped: 0, total downloaded bytes: 64037, total elapsed time: 0s" file="download.go:232" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service Task=ascend_log_parsing_result
+The diag job starts. Please wait. Job id: [20261213171920589896_c6b0dc11-2b8d-4dd5-a5b7-0864ed0c8c6f], run log file is [ascend_faultdiag_3411.log].
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+|                                                                                     Ascend-fd Fault-Diag Report                                                                                      |
++--------------+------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+|   版本信息   |    类型    | 版本                                                                                                                                                                     |
++--------------+------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+|              | Fault-Diag | 26.1.0.post20260721154651                                                                                                                                                |
++--------------+------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| 根因节点分析 |    类型    | 描述                                                                                                                                                                     |
++--------------+------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+|              |    说明    | 未诊断出根因节点，故障事件分析将尝试检测全部设备                                                                                                                         |
++--------------+------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+|              |  根因节点  | ['worker-0 device-3', 'worker-1 device-0']                                                                                                                               |
+|              |  现象描述  | 涉及到2/2个worker，每个worker上的问题device不一致，请查看详细结果。芯片OS初始化启动完成，包括冷复位和热复位，通常是设备故障或版本升级导致的冷复位或热复位。              |
++--------------+------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| 故障事件分析 |    类型    | 描述                                                                                                                                                                     |
++--------------+------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+|              |    说明    | 诊断出多个故障，已按照优先级排序，请重点排查靠前的故障                                                                                                                   |
++--------------+------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| 疑似根因故障 |   状态码   | 0x8C2FA009                                                                                                                                                               |
+|              |  故障分类  | 类型:Hardware 组件:NPU 模块:OS                                                                                                                                           |
+|              |  故障设备  | ['worker-0 device-3', 'worker-1 device-0']                                                                                                                               |
+|              |  故障名称  | 芯片初始化启动完成                                                                                                                                                       |
+|              |  故障描述  | 涉及到2/2个worker，每个worker上的问题device不一致，请查看详细结果。芯片OS初始化启动完成，包括冷复位和热复位，通常是设备故障或版本升级导致的冷复位或热复位。              |
+|              |  建议方案  | 1. 无需操作。                                                                                                                                                            |
+|              |  关键日志  | [EVENT] DRV(2557,dms_poll_task):1970-01-01-00:00:11.848.400 [dms_event.c:1392][fault_manager][   10.911535] event_id=0x8c2fa009; device_id=0; node_type=0x617[OS_Linux]; |
+|              |            |  node_id=1; sub_node_id=0; event_type=0x9[OS init]; severity=0[OK]; assertion=2[One time event]; description=[OS init]; os_id=0; event_serial_num=1; notify_serial_num=0 |
+|              |            | ; event_raised_time=10848 ms.                                                                                                                                            |
++--------------+------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+|              |   状态码   | 0x80CB8002                                                                                                                                                               |
+|              |  故障分类  | 类型:User 组件:NPU 模块:AIV                                                                                                                                              |
+|              |  故障设备  | ['worker-1 device-0', 'worker-1 device-1']                                                                                                                               |
+|              |  故障名称  | AICore中向量运算单元AI Vector检测到外部输入错误                                                                                                                          |
+|              |  故障描述  | 当前训练作业有1/2个worker报错。AICore中向量运算单元AI Vector检测到外部输入错误，包括a.APP输入错误；b.算子实现错误。                                                      |
+|              |  建议方案  | 1. 请输出算子exception dump数据检查数据正确性                                                                                                                            |
+|              |            | 2. 请检查数据和代码是否正确                                                                                                                                              |
+|              |  关键日志  | [EVENT] DRV(2557,dms_poll_task):2026-10-15-06:15:59.133.959 [dms_event.c:1392][fault_manager][7955432.775396] event_id=0x80cb8002; device_id=0; node_type=0x65[AIV]; nod |
+|              |            | e_id=1; sub_node_id=0; event_type=0x2[input error]; severity=1[Warning]; assertion=1[Event occur]; description=[AIV 0x2006]; os_id=0; event_serial_num=2; notify_serial_ |
+|              |            | num=0; event_raised_time=7955432714 ms.                                                                                                                                  |
++--------------+------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+The diag job is complete.
+time="2026-12-13T17:19:20+08:00" level=info msg="diagnose successfully, cost time is: 436.390338ms" file="ascend_log_handler.go:300" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
+time="2026-12-13T17:19:20+08:00" level=info msg="diag report file /home/ma-user/modelarts/log/modelarts-job-5f8302a5-1641-40c8-aa95-ecdc262914a3/ascend/fault_diag_result/diag_report.json not exist" file="handler.go:806"
+time="2026-12-13T17:19:20+08:00" level=warning msg="no root cause nodes found in ascend diag report" file="handler.go:2257" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
+time="2026-12-13T17:19:20+08:00" level=info msg="done handling event(name: UserProcessTerminatedEvent, msg: ), started listeners: [instructTasksToExitWithProcessOriginalExitCode]" file="controller.go:147" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
+time="2026-12-13T17:19:20+08:00" level=info msg="event listener(name: instructTasksToExitWithProcessOriginalExitCode) sync=false started" file="controller.go:184" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
+time="2026-12-13T17:19:20+08:00" level=info msg="instruct task(worker-1) exit with 127" file="listener.go:1488" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
+time="2026-12-13T17:19:20+08:00" level=info msg="event listener(name: instructTasksToExitWithProcessOriginalExitCode) sync=false exited" file="controller.go:181" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
+time="2026-12-13T17:19:54+08:00" level=info msg="heartbeat update routine exiting" file="heartbeat.go:164" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
+time="2026-12-13T17:19:54+08:00" level=info msg="agent fault code listener exiting" file="listener.go:1320" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
+time="2026-12-13T17:19:54+08:00" level=info msg="event listener(name: watchAgentFaultCode) sync=false exited" file="controller.go:181" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
+time="2026-12-13T17:19:54+08:00" level=info msg="watch switch_nic_config listener is exiting" file="listener.go:1734" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
+time="2026-12-13T17:19:54+08:00" level=info msg="event listener(name: watchSwitchNICConfig) sync=false exited" file="controller.go:181" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
+time="2026-12-13T17:19:54+08:00" level=warning msg="controller is being shutdown externally..." file="controller.go:110" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
+time="2026-12-13T17:19:54+08:00" level=info msg="the timeout duration is 15s" file="process.go:364" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
+time="2026-12-13T17:19:54+08:00" level=info msg="dynamic profiling config watcher has exited" file="watcher.go:74" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
+time="2026-12-13T17:19:54+08:00" level=info msg="recvoer status details: {Action: Reason: FaultScenario: TaskID:}" file="controller.go:114" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
+time="2026-12-13T17:19:54+08:00" level=info msg="action [] is not reschedule recover" file="controller.go:117" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
+time="2026-12-13T17:19:54+08:00" level=info msg="watch watch core dump listener is exiting" file="listener.go:1120" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
+time="2026-12-13T17:19:54+08:00" level=info msg="[stack-collect] context done" file="listener.go:1239" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
+time="2026-12-13T17:19:54+08:00" level=info msg="event listener(name: watchStackCollecting) sync=false exited" file="controller.go:181" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
+time="2026-12-13T17:19:54+08:00" level=info msg="mind_recover server exiting" file="listener.go:1634" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
+time="2026-12-13T17:19:54+08:00" level=info msg="npu hot reset config listener is exiting" file="listener.go:985" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
+time="2026-12-13T17:19:54+08:00" level=info msg="npu hot reset configuration listener has exited" file="listener.go:1005" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
+time="2026-12-13T17:19:54+08:00" level=info msg="event listener(name: watchNPUResetConfig) sync=false exited" file="controller.go:181" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
+time="2026-12-13T17:19:54+08:00" level=info msg="event listener(name: StartMindRecoverServer) sync=false exited" file="controller.go:181" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
+time="2026-12-13T17:19:54+08:00" level=info msg="watch user process hang status listener is exiting" file="listener.go:1056" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
+time="2026-12-13T17:19:54+08:00" level=info msg="event listener(name: watchUserProcessHangStatus) sync=false exited" file="controller.go:181" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
+time="2026-12-13T17:19:54+08:00" level=info msg="ctx done, wait run listener exits" file="listener.go:752" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
+time="2026-12-13T17:19:54+08:00" level=info msg="event listener(name: startTimerForWaiting) sync=false exited" file="controller.go:181" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
+time="2026-12-13T17:19:54+08:00" level=info msg="maos-node-agent watcher exiting" file="metrics_watcher.go:101" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
+time="2026-12-13T17:19:54+08:00" level=info msg="maos-node-agent watcher exiting" file="metrics_watcher.go:101" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
+time="2026-12-13T17:19:54+08:00" level=info msg="npu recover listener exiting" file="listener.go:1386" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
+time="2026-12-13T17:19:54+08:00" level=info msg="event listener(name: watchCoreDump) sync=false exited" file="controller.go:181" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
+time="2026-12-13T17:19:54+08:00" level=info msg="context is closing, shutting down the http server" file="server.go:51" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
+time="2026-12-13T17:19:54+08:00" level=info msg="event listener(name: watchNPURecoverStatus) sync=false exited" file="controller.go:181" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
+time="2026-12-13T17:19:54+08:00" level=info msg="http server shutdown successfully" file="server.go:58" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
+time="2026-12-13T17:19:54+08:00" level=info msg="workingset metrics exporter is exiting" file="metrics_exporter.go:190" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
+time="2026-12-13T17:19:54+08:00" level=info msg="npu reset config file watcher has exited" file="watcher.go:65" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
+time="2026-12-13T17:19:54+08:00" level=info msg="dynamic profiling config file listener is exiting" file="listener.go:1269" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
+time="2026-12-13T17:19:54+08:00" level=info msg="event listener(name: listenAndServe) sync=false exited" file="controller.go:181" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
+time="2026-12-13T17:19:54+08:00" level=info msg="event listener(name: watchDynamicProfiling) sync=false exited" file="controller.go:181" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
+time="2026-12-13T17:19:54+08:00" level=info msg="controller exit with -2" file="controller.go:161" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
+time="2026-12-13T17:19:54+08:00" level=info msg="the post-training script(ma-post-end.sh) not found on env, bootfile dir, or code dir, skipping execution" file="run_train.go:1343" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
+time="2026-12-13T17:19:54+08:00" level=info msg="post runtime info collection started" file="run_train.go:1511" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
+time="2026-12-13T17:19:54+08:00" level=info msg="skip collecting npu_device_log, reason: latest device log has been exported" file="collector.go:194" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
+time="2026-12-13T17:19:54+08:00" level=info msg="found env DEFAULT_CONDA_ENV_NAME, will add /home/ma-user/anaconda3/envs/PyTorch-2.6.0/bin into PATH"
+time="2026-12-13T17:19:54+08:00" level=info msg="skip collecting gpu_info, reason: not a gpu job" file="collector.go:194" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
+time="2026-12-13T17:19:54+08:00" level=info msg="skip collecting nfs_metrics, reason: MA_NFS_MOUNT_VOLUMES env is not found" file="collector.go:194" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
+time="2026-12-13T17:19:54+08:00" level=info msg="skip collecting ib_stats, reason: not an infiniband job" file="collector.go:194" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
+time="2026-12-13T17:19:54+08:00" level=info msg="skip collecting nvlink_status, reason: not a gpu job" file="collector.go:194" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
+time="2026-12-13T17:19:54+08:00" level=info msg="skip collecting rank_table_file, reason: empty results" file="collector.go:198" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
+time="2026-12-13T17:20:10+08:00" level=warning msg="cleaning link_stat failed, the next link_stat collection may be incorrect"
+time="2026-12-13T17:20:11+08:00" level=warning msg="cleaning link_stat failed, the next link_stat collection may be incorrect"
+time="2026-12-13T17:20:11+08:00" level=warning msg="cleaning link_stat failed, the next link_stat collection may be incorrect"
+time="2026-12-13T17:20:12+08:00" level=warning msg="cleaning link_stat failed, the next link_stat collection may be incorrect"
+time="2026-12-13T17:20:13+08:00" level=warning msg="cleaning link_stat failed, the next link_stat collection may be incorrect"
+time="2026-12-13T17:20:14+08:00" level=warning msg="cleaning link_stat failed, the next link_stat collection may be incorrect"
+time="2026-12-13T17:20:14+08:00" level=warning msg="cleaning link_stat failed, the next link_stat collection may be incorrect"
+time="2026-12-13T17:20:15+08:00" level=warning msg="cleaning link_stat failed, the next link_stat collection may be incorrect"
+time="2026-12-13T17:20:24+08:00" level=warning msg="collect ascend environment info to log path failed, error: ascend info collection timeout" file="collector.go:1150" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
+time="2026-12-13T17:20:24+08:00" level=info msg="skip collecting ascend_env_info, reason: empty results" file="collector.go:198" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
+time="2026-12-13T17:20:24+08:00" level=info msg="post runtime info collection finished" file="run_train.go:1527" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
+time="2026-12-13T17:20:25+08:00" level=info msg="report event TrainingExitWithHostIP success" file="event.go:178" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
+time="2026-12-13T17:20:25+08:00" level=error msg="bootstrap is exiting with exit code -2" file="bootstrap.go:388" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
+time="2026-12-13T17:20:25+08:00" level=info msg="retCode -2 has been written to the retCode file /home/ma-user/modelarts/retCode" file="bootstrap.go:367" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
