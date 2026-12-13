@@ -1,95 +1,255 @@
-me="2026-12-13T17:57:45+08:00" level=info msg="The parse job starts. Please wait. Job id: [20261213175745104426_6c878457-1838-4efe-988a-9c5c3cd04867], run log file is [ascend_faultdiag_1622.log]." file="executor.go:104" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
-Error: FileNotExistError(502): No plog file that meets the path specifications is found.
-Traceback (most recent call last):
-  File "/home/ma-user/anaconda3/envs/PyTorch-2.6.0/lib/python3.11/site-packages/ascend_fd/utils/tool.py", line 243, in _security_mask
-    result = function(*func_args)
-             ^^^^^^^^^^^^^^^^^^^^
-  File "/home/ma-user/anaconda3/envs/PyTorch-2.6.0/lib/python3.11/site-packages/ascend_fd/pkg/parse/root_cluster/rc_parse_job.py", line 138, in start_rc_parse_job
-    raise FileNotExistError("No plog file that meets the path specifications is found.")
-ascend_fd.utils.status.FileNotExistError: FileNotExistError(502): No plog file that meets the path specifications is found.
-time="2026-12-13T17:57:45+08:00" level=info msg="Error: FileNotExistError(502): No plog file that meets the path specifications is found." file="executor.go:104" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
-time="2026-12-13T17:57:45+08:00" level=info msg="Traceback (most recent call last):" file="executor.go:104" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
-time="2026-12-13T17:57:45+08:00" level=info msg="  File \"/home/ma-user/anaconda3/envs/PyTorch-2.6.0/lib/python3.11/site-packages/ascend_fd/utils/tool.py\", line 243, in _security_mask" file="executor.go:104" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
-time="2026-12-13T17:57:45+08:00" level=info msg="    result = function(*func_args)" file="executor.go:104" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
-time="2026-12-13T17:57:45+08:00" level=info msg="             ^^^^^^^^^^^^^^^^^^^^" file="executor.go:104" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
-time="2026-12-13T17:57:45+08:00" level=info msg="  File \"/home/ma-user/anaconda3/envs/PyTorch-2.6.0/lib/python3.11/site-packages/ascend_fd/pkg/parse/root_cluster/rc_parse_job.py\", line 138, in start_rc_parse_job" file="executor.go:104" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
-time="2026-12-13T17:57:45+08:00" level=info msg="    raise FileNotExistError(\"No plog file that meets the path specifications is found.\")" file="executor.go:104" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
-time="2026-12-13T17:57:45+08:00" level=info msg="ascend_fd.utils.status.FileNotExistError: FileNotExistError(502): No plog file that meets the path specifications is found." file="executor.go:104" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
-time="2026-12-13T17:57:56+08:00" level=info msg="event(name: ReceivedTermStateEvent, msg: ) is being handled, len: 0" file="controller.go:133" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
-time="2026-12-13T17:57:56+08:00" level=info msg="received terminated-state from task worker-1, user process exit code: 1" file="handler.go:311" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
-time="2026-12-13T17:57:56+08:00" level=info msg="decide to recover via [ascend_log_diag_when_fail] due to [the task worker-1 failed with exit code 1] on task [worker-1] " file="handler.go:566" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
-time="2026-12-13T17:57:56+08:00" level=info msg="event listener(name: instructTasksToHalt) sync=false started" file="controller.go:184" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
-time="2026-12-13T17:57:56+08:00" level=info msg="HaltInfo: is_leader_rescheduled: false, is_task_restart: false, action: ascend_log_diag_when_fail" file="listener.go:891" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
-time="2026-12-13T17:57:56+08:00" level=info msg="will halt user process of all other tasks" file="listener.go:951" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
-time="2026-12-13T17:57:56+08:00" level=info msg="done handling event(name: ReceivedTermStateEvent, msg: ), started listeners: [instructTasksToHalt startTimerForWaiting]" file="controller.go:147" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
-time="2026-12-13T17:57:56+08:00" level=info msg="event listener(name: startTimerForWaiting) sync=false started" file="controller.go:184" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
-time="2026-12-13T17:57:56+08:00" level=info msg="timer for waiting recover started, will count for 1800 secs" file="listener.go:749" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
-time="2026-12-13T17:57:56+08:00" level=info msg="instruct tasks [worker-1] to halt successfully" file="listener.go:955" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
-time="2026-12-13T17:57:56+08:00" level=info msg="user processes termination grace period set to 0" file="utils.go:988" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
-time="2026-12-13T17:57:56+08:00" level=info msg="will halt user process in current task" file="listener.go:941" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
-time="2026-12-13T17:57:56+08:00" level=info msg="user process in current task halt successfully" file="listener.go:946" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
-time="2026-12-13T17:57:56+08:00" level=info msg="event listener(name: instructTasksToHalt) sync=false exited" file="controller.go:181" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
-Warn: The parser NpuInfoParser failed. The error is: [FileNotExistError(502): The npu info files is incomplete. The before or after file does not exist.].
-time="2026-12-13T17:57:56+08:00" level=info msg="Warn: The parser NpuInfoParser failed. The error is: [FileNotExistError(502): The npu info files is incomplete. The before or after file does not exist.]." file="executor.go:104" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
-These job ['KNOWLEDGE_GRAPH'] succeeded.
-time="2026-12-13T17:57:57+08:00" level=info msg="These job ['KNOWLEDGE_GRAPH'] succeeded." file="executor.go:104" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
-Warn: The job ROOT_CLUSTER failed. The error is: [FileNotExistError(502): No plog file that meets the path specifications is found.].
-time="2026-12-13T17:57:57+08:00" level=info msg="Warn: The job ROOT_CLUSTER failed. The error is: [FileNotExistError(502): No plog file that meets the path specifications is found.]." file="executor.go:104" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
-The parse job is complete.
-time="2026-12-13T17:57:57+08:00" level=info msg="The parse job is complete." file="executor.go:104" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
-time="2026-12-13T17:57:57+08:00" level=info msg="parse ascend logs by ascend-fd successful, outputPath is /home/ma-user/modelarts/log/modelarts-job-30f4c4be-70e3-46be-a515-ad02faac7190/ascend/2026-12-13-17-56-27/fault_diag_data/worker-0" file="executor.go:111"
-time="2026-12-13T17:57:57+08:00" level=info msg="parse ascend log successfully, cost time is :12.404755795s" file="ascend_log_handler.go:230" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
-time="2026-12-13T17:57:57+08:00" level=info msg="local dir = /home/ma-user/modelarts/log/modelarts-job-30f4c4be-70e3-46be-a515-ad02faac7190/ascend/2026-12-13-17-56-27/fault_diag_data/" file="upload.go:212" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service Task=parsedAscendLogUpload
-time="2026-12-13T17:57:57+08:00" level=info msg="obs dir = /bucket-8713-huanan/code/jwx1416454/logs/modelarts-job-30f4c4be-70e3-46be-a515-ad02faac7190/ascend/2026-12-13-17-56-27/auto_diagnose" file="upload.go:215" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service Task=parsedAscendLogUpload
-time="2026-12-13T17:57:57+08:00" level=info msg="num of workers = 8" file="upload.go:220" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service Task=parsedAscendLogUpload
-time="2026-12-13T17:57:57+08:00" level=info msg="MA_OUTPUT_PRELOAD_SUFFIX: ." file="preload.go:27" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service Task=parsedAscendLogUpload
-time="2026-12-13T17:57:57+08:00" level=info msg="modelarts output channel preload to memarts switch is: false." file="preload.go:40" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service Task=parsedAscendLogUpload
-time="2026-12-13T17:57:57+08:00" level=info msg="upload parsed ascend log successfully" file="ascend_log_handler.go:236" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
-time="2026-12-13T17:57:57+08:00" level=info msg="terminate all system auxiliary routines" file="common.go:31" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
-time="2026-12-13T17:57:57+08:00" level=info msg="event listener(name: startAndWait) sync=false exited" file="controller.go:181" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
-time="2026-12-13T17:57:57+08:00" level=info msg="switch_nic_config watcher has exited" file="switch_nic_config_watcher.go:117" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
-time="2026-12-13T17:57:57+08:00" level=info msg="auxiliary routine(name: SwitchNICWatcher) exited" file="listener.go:1450" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
-time="2026-12-13T17:57:57+08:00" level=info msg="auxiliary routine(name: TaskHangedDetect) exited" file="listener.go:1450" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
-time="2026-12-13T17:57:57+08:00" level=info msg="event(name: UserProcessTerminatedEvent, msg: ) is being handled, len: 0" file="controller.go:133" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
-time="2026-12-13T17:57:57+08:00" level=info msg="received terminated-state from task worker-0, user process exit code: -2" file="handler.go:311" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
-time="2026-12-13T17:57:57+08:00" level=info msg="start diagnose ascend log" file="ascend_log_handler.go:293" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
-time="2026-12-13T17:57:57+08:00" level=info msg="npu-watch-routine is exiting, ctx cancelled" file="watch_routine.go:70" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
-time="2026-12-13T17:57:57+08:00" level=info msg="obs download task in progress, local dir: /home/ma-user/fault_diag_data/, obs dir: /bucket-8713-huanan/code/jwx1416454/logs/modelarts-job-30f4c4be-70e3-46be-a515-ad02faac7190/ascend/2026-12-13-17-56-27/auto_diagnose, num workers: 8" file="download.go:195" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service Task=ascend_log_parsing_result
-time="2026-12-13T17:57:57+08:00" level=info msg="auxiliary routine(name: TaskCoreDump) exited" file="listener.go:1450" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
-time="2026-12-13T17:57:57+08:00" level=info msg="event listener(name: SystemAuxiliaryRoutines) sync=false exited" file="controller.go:181" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
-time="2026-12-13T17:57:57+08:00" level=info msg="obs download complete, successful: 6, failed: 0, skipped: 0, total downloaded bytes: 38928, total elapsed time: 0s" file="download.go:232" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service Task=ascend_log_parsing_result
-The diag job starts. Please wait. Job id: [20261213175757611968_46f712bf-ce34-486e-93c7-0749a9e7e55c], run log file is [ascend_faultdiag_3213.log].
-+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-|                                                                                     Ascend-fd Fault-Diag Report                                                                                      |
-+--------------+------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-|   版本信息   |    类型    | 版本                                                                                                                                                                     |
-+--------------+------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-|              | Fault-Diag | 26.1.0.post20260721154651                                                                                                                                                |
-+--------------+------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-| 根因节点分析 |    类型    | 描述                                                                                                                                                                     |
-+--------------+------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-|              |    说明    | 未诊断出根因节点，故障事件分析将尝试检测全部设备                                                                                                                         |
-+--------------+------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-|              |  根因节点  | ['worker-0 device-4', 'worker-1 device-3']                                                                                                                               |
-|              |  现象描述  | 涉及到2/2个worker，每个worker上的问题device不一致，请查看详细结果。芯片OS初始化启动完成，包括冷复位和热复位，通常是设备故障或版本升级导致的冷复位或热复位。              |
-+--------------+------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-| 故障事件分析 |    类型    | 描述                                                                                                                                                                     |
-+--------------+------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-| 疑似根因故障 |   状态码   | 0x8C2FA009                                                                                                                                                               |
-|              |  故障分类  | 类型:Hardware 组件:NPU 模块:OS                                                                                                                                           |
-|              |  故障设备  | ['worker-0 device-4', 'worker-1 device-3']                                                                                                                               |
-|              |  故障名称  | 芯片初始化启动完成                                                                                                                                                       |
-|              |  故障描述  | 涉及到2/2个worker，每个worker上的问题device不一致，请查看详细结果。芯片OS初始化启动完成，包括冷复位和热复位，通常是设备故障或版本升级导致的冷复位或热复位。              |
-|              |  建议方案  | 1. 无需操作。                                                                                                                                                            |
-|              |  关键日志  | [EVENT] DRV(2557,dms_poll_task):1970-01-01-00:00:11.940.240 [dms_event.c:1392][fault_manager][   11.003376] event_id=0x8c2fa009; device_id=0; node_type=0x617[OS_Linux]; |
-|              |            |  node_id=1; sub_node_id=0; event_type=0x9[OS init]; severity=0[OK]; assertion=2[One time event]; description=[OS init]; os_id=0; event_serial_num=1; notify_serial_num=0 |
-|              |            | ; event_raised_time=10940 ms.                                                                                                                                            |
-+--------------+------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-The diag job is complete.
-time="2026-12-13T17:57:57+08:00" level=info msg="diagnose successfully, cost time is: 455.646923ms" file="ascend_log_handler.go:300" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
-time="2026-12-13T17:57:57+08:00" level=info msg="diag report file /home/ma-user/modelarts/log/modelarts-job-30f4c4be-70e3-46be-a515-ad02faac7190/ascend/fault_diag_result/diag_report.json not exist" file="handler.go:806"
-time="2026-12-13T17:57:57+08:00" level=warning msg="no root cause nodes found in ascend diag report" file="handler.go:2257" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
-time="2026-12-13T17:57:57+08:00" level=info msg="done handling event(name: UserProcessTerminatedEvent, msg: ), started listeners: [instructTasksToExitWithProcessOriginalExitCode]" file="controller.go:147" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
-time="2026-12-13T17:57:57+08:00" level=info msg="event listener(name: instructTasksToExitWithProcessOriginalExitCode) sync=false started" file="controller.go:184" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
-time="2026-12-13T17:57:57+08:00" level=info msg="instruct task(worker-1) exit with 1" file="listener.go:1488" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
-time="2026-12-13T17:57:57+08:00" level=info msg="event listener(name: instructTasksToExitWithProcessOriginalExitCode) sync=false exited" file="controller.go:181" Command=bootstrap/run Component=ma-training-toolkit Container=modelarts-training Platform=ModelArts-Service
+#!/usr/bin/env bash
+# ModelArts 每个节点执行一次；单机 910B 也使用此入口。
+# 只修改下面配置区，不需要 source .env，也不需要在启动命令后追加参数。
+set -Eeuo pipefail
+
+# ==================== 配置区：路径、阶段与资源 ====================
+TASK_NAME="shot_detection"           # shot_detection / one_shot_process / identity_matching / index_add / generate_training_pairs
+DATA_URL="s3://bucket-4931-huanan/data/AIGC_VIDEO/TRAIN_DATA_I2V/video_720p/video_720p_15min_9/"
+INPUT_FORMAT="zip"                  # meta.jsonl 的 video_fn + part_0000.zip
+INPUT_JSONL_URL=""                   # 留空：自动使用 DATA_URL/meta.jsonl
+MODEL_URL="s3://bucket-8713-huanan/code/jwx1416454/pretrained_models"        # 下方模型 URL 的默认前缀，可分模型改为不同桶/目录
+TRAIN_URL="s3://bucket-8713-huanan/code/jwx1416454//20261213/crosspair-results/run001" # 必填：本批数据的结果目录
+WORK_DIR="/cache/crosspair"           # 每节点可写缓存；后续阶段保持路径不变
+PYTHON_BIN="python"                 # 已安装 torch_npu / MoXing 等依赖的 Python
+RUNTIME="npu"                       # npu / gpu
+DEVICES="auto"                      # 自动沿用平台可见卡；也可填 "0,1,2,3"
+WORKERS_PER_DEVICE=1
+COPY_THREADS=8
+RESUME=false                        # 新容器中恢复已上传结果、运行后续阶段时改为 true
+DRY_RUN=false                       # true：只预览参数，不访问 OBS/S3 或加载模型
+
+# 单机 910B 小样本测试：改为 true，或启动时加 --single-node-test。
+# 按 meta 顺序取前 N 个视频，保留完整时长；8 个视频可分配到 8 张可见卡。
+# 测试路径独立于正式路径；重复测试请修改 RUN_ID，保留已有结果。
+SINGLE_NODE_TEST=false
+TEST_MAX_VIDEOS=8
+TEST_RUN_ID="910b-test003"
+TEST_WORK_DIR="${WORK_DIR%/}/single-node-tests/${TEST_RUN_ID}"
+TEST_TRAIN_URL="${TRAIN_URL%/}/single-node-tests/${TEST_RUN_ID}"
+
+# 每项都是完整 S3/OBS 地址；可直接替换为 s3://实际桶/任意目录/权重。
+# 文件用 mox.file.copy，目录用 copy_parallel；每节点先下载，再向 load 传本地路径。
+# 仅下载当前阶段启用的模型，同节点各 worker 共用本地副本。
+TRANSNETV2_URL="${MODEL_URL}/TransNetV2/transnetv2-pytorch-weights.pt" # 文件
+ICON_MODEL_URL="${MODEL_URL}/Qwen3.5-9B-modelscope"                    # 完整模型目录（含配置/分词器）
+OCR_DET_MODEL_URL="${MODEL_URL}/PaddleOCR/PP-OCRv5_server_det_infer"   # 目录
+OCR_REC_MODEL_URL="${MODEL_URL}/PaddleOCR/PP-OCRv5_server_rec_infer"   # 目录
+SAM3_URL="${MODEL_URL}/sam3/sam3.pt"                                 # 文件
+DINO_URL="${MODEL_URL}/dinov3-vitl16-pretrain-lvd1689m"               # 完整模型目录
+YOLO_POSE_URL="${MODEL_URL}/yolo/yolo11n-pose.pt"                     # 文件
+INSIGHTFACE_URL="${MODEL_URL}/insightface"                           # 根目录，包含 models/buffalo_l/*.onnx
+DECA_URL="${MODEL_URL}/deca_model.tar"                              # 权重文件，不解压
+CLIB_CHECKPOINT_URL="${MODEL_URL}/CLIB-FIQA/CLIB-FIQA_R50.pth"       # 文件
+CLIB_SOURCE_URL="${MODEL_URL}/dependencies/CLIB-FIQA"                # Stage 4 外部源码目录
+
+# Stage 5 专用：相对于本节点 workspace 的缓存目录，例如 "movie_a/face_overlap"。
+# 每节点仍须只有一个视频，并已准备 OFIQ 与相交缓存；这里不会自动补做评分。
+FACE_OVERLAP_REL=""
+
+# CPU/离线设置。节点编号、节点数由平台提供，不要手填或覆盖 MA_* / VC_*。
+export OMP_NUM_THREADS=2
+export MKL_NUM_THREADS=2
+export HF_HUB_OFFLINE=1
+export TRANSFORMERS_OFFLINE=1
+export TOKENIZERS_PARALLELISM=false
+export YOLO_AUTOINSTALL=false
+
+# ==================== Stage 1：切镜与四个算子 ====================
+# 默认：初次切分 → 去黑边 → 切镜复检；可选台标/OCR 在复检前执行。
+export ENABLE_BORDER_OPERATOR=True
+export ENABLE_ICON_OPERATOR=False     # 暂不启用 Qwen 台标检测/裁剪，也不下载 Qwen 模型
+export ENABLE_OCR_OPERATOR=False      # 暂不启用字幕检测/裁剪，也不下载 OCR 模型
+export ENABLE_SHOT_CUT_OPERATOR=True
+export SHOT_CUT_ACTION=reject
+export SHOT_CUT_THRESHOLD=0.7
+export SHOT_CUT_MIN_GAP_SEC=0.25
+export ICON_BACKEND=transformers       # 当前 NPU 入口使用 Transformers
+export ICON_SEED=3407
+export ICON_SINGLE_RATIO=0.25
+export ICON_MULTI_RATIO=0.15
+export OPERATOR_WORKERS=4
+export OPERATOR_CRF=18
+export OPERATOR_PRESET=veryfast
+ICON_PYTHON=""                       # 留空：使用 PYTHON_BIN
+# PaddleOCR 使用独立子进程；NPU 作业默认走 CPU，需要 CPU PaddlePaddle + PaddleOCR 3.x。
+OCR_PYTHON=""                        # 可填单独安装 PaddleOCR 的 Python；留空使用 PYTHON_BIN
+export OCR_DEVICE=cpu
+export OCR_FPS=8                     # 每秒抽帧数
+export OCR_BATCH_SIZE=64
+export OCR_DET_LIMIT_SIDE_LEN=640
+export OCR_DET_LIMIT_TYPE=max
+export OCR_MIN_SCORE=0.6             # 文字识别置信度
+export OCR_MIN_FRAME_COUNT=2         # 同一文字区域至少在两帧出现
+export OCR_MAX_CROP_RATIO=0.8         # 单边最多裁掉对应宽/高的比例，沿用原算子
+export OCR_PAD_PX=15
+export OCR_PAD_RATIO=0.4
+export OCR_MAX_PAD_PX=40
+export OCR_CLUSTER_GAP=8
+export OCR_CLUSTER_MAX_AREA_RATIO=0.5
+SHOT_ARGS=(
+    --transnet_decode_threads 1       # 每个视频的 CPU 解码线程；不影响每卡一个 worker
+    --scene_threshold 0.5
+    --enable_trim True --trim_mode frames
+    --trim_head_frames 6 --trim_tail_frames 12
+    --trim_head_sec 1 --trim_tail_sec 1
+    --min_shot_duration_sec 2.0
+    --cut_workers 1
+)
+
+# ==================== Stage 2：one-shot 人像处理 ====================
+# 不设置 max_shot_duration_sec，保留长 shot；如需其他高级参数，可直接加在数组中。
+ONE_SHOT_ARGS=(
+    --sample_fps 10
+    --face_detector_backend insightface --insightface_model_name buffalo_l
+    --sam_face True --cropped_face True --sam_imgsz 1008 --sam_conf 0.75
+    --save_videos False --save_mask_npy False --compact_tracking_cache False
+    --min_free_output_gib 128
+    --min_duration_sec 3.0 --min_area_ratio 0.1
+    --min_face_crop_size 128 --max_bbox_aspect_ratio 5.0
+    --max_size_change_ratio 0.5
+    --enable_sharpness_pair_selection True --min_sharpness_ratio 0.5
+)
+
+# ==================== Stage 3：身份匹配 ====================
+IDENTITY_ARGS=(
+    --min_face_sharpness 10.0 --min_face_ratio 0.005
+    --min_valid_frames_per_id 2 --min_feature_count 1
+    --face_top_k_frontal_frames 5 --face_match_threshold 0.65
+    --face_angle_front_abs_yaw_max 20 --face_angle_side_abs_yaw_min 30
+)
+
+# ==================== Stage 4：索引与 CLIB 质量 ====================
+INDEX_ARGS=(
+    --enable_emotion False --enable_emotion_vlm False --enable_body_pose False
+    --enable_clib_quality_check True --clib_batch_size 64
+    --clib_front_threshold 0.5 --clib_side_threshold 0.4
+    --clib_front_max_abs_yaw 20
+    --enable_mask_hole_quality_check True
+    --enable_face_boundary_quality_check False
+    --enable_face_bbox_boundary_quality_check False
+    --enable_face_mask_coverage_quality_check False
+)
+
+# ==================== Stage 5：仅多角度 pair ====================
+# CLIB 通过标记来自 Stage 4；要改变 0.5/0.4 阈值，应先更新 Stage 4 标注。
+PAIR_ARGS=(
+    --angle_only True --face_only True
+    --angle_include_vertical False --angle_ref_count 5
+    --balance_angle_reuse True --require_clib_quality True
+    --ofiq_max_occlusion_ratio 0.1
+    --ref_image_type face_orig --ref_fallback_image_type face_white
+    --seed 42
+)
+
+# 给当前阶段增加/覆盖 Python 参数也在这里填，无需改启动命令。
+EXTRA_STAGE_ARGS=()
+# ==================== 配置区结束；以下为启动逻辑 ====================
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+die() { echo "[ModelArts 配置] $*" >&2; exit 2; }
+while (( $# )); do
+case "$1" in
+    --dry-run) DRY_RUN=true ;;
+    --single-node-test) SINGLE_NODE_TEST=true ;;
+    --train_url|--train-url|--train_url=*|--train-url=*)
+        # ModelArts 的输出通道可自动追加本地 train_url；业务输出仍由顶部 TRAIN_URL 决定。
+        platform_output_flag=${1%%=*}
+        if [[ $1 == *=* ]]; then
+            platform_output_value=${1#*=}
+        else
+            (( $# >= 2 )) || die "$platform_output_flag 缺少参数值"
+            platform_output_value=$2
+            shift
+        fi
+        [[ -n $platform_output_value && $platform_output_value != --* ]] || die "$platform_output_flag 缺少参数值"
+        printf '[ModelArts 配置] 已接收平台参数 %s；管线结果仍使用 Bash 中的 TRAIN_URL，本参数不覆盖它。\n' "$platform_output_flag" >&2
+        ;;
+    -h|--help)
+        echo '修改 run_modelarts_job.sh 顶部配置后，直接 bash run_modelarts_job.sh。'
+        echo '打包后在每个 ModelArts 节点直接 bash ${MA_JOB_DIR}/crosspair-code/bootstrap.sh。'
+        echo '可选 --dry-run 只预览配置；正常运行无需命令行参数。'
+        echo '单机 910B 小样本：--single-node-test，可与 --dry-run 一起使用。'
+        echo '兼容平台自动追加的 --train_url；结果地址仍以 Bash 内 TRAIN_URL 为准。'
+        exit 0 ;;
+    *) die '请修改 Bash 顶部配置，不要传入业务参数。可选 --single-node-test / --dry-run / --help。' ;;
+esac
+shift
+done
+for name in RESUME DRY_RUN SINGLE_NODE_TEST; do
+    [[ ${!name} == true || ${!name} == false ]] || die "$name 只能是 true 或 false"
+done
+MAX_VIDEOS=0
+if [[ $SINGLE_NODE_TEST == true ]]; then
+    [[ $TEST_MAX_VIDEOS =~ ^[1-9][0-9]*$ ]] || die 'TEST_MAX_VIDEOS 必须为正整数'
+    [[ $TEST_RUN_ID =~ ^[a-zA-Z0-9][a-zA-Z0-9_-]*$ ]] || die 'TEST_RUN_ID 只能含字母、数字、下划线和连字符'
+    MAX_VIDEOS=$TEST_MAX_VIDEOS
+    WORK_DIR=$TEST_WORK_DIR
+    TRAIN_URL=$TEST_TRAIN_URL
+fi
+if [[ $DRY_RUN == false ]]; then
+    for name in TRAIN_URL; do
+        [[ -n ${!name} && ${!name} != *YOUR_BUCKET* ]] || die "请先在 run_modelarts_job.sh 填写 $name 的实际路径"
+    done
+fi
+command -v "$PYTHON_BIN" >/dev/null || die "找不到 Python：$PYTHON_BIN"
+NODE_WORK_DIR=$("$PYTHON_BIN" - "$ROOT" "$WORK_DIR" "$SINGLE_NODE_TEST" <<'PY'
+import os, sys
+from pathlib import Path
+sys.path.insert(0, sys.argv[1])
+from scripts.modelarts_obs import topology
+rank, count = topology(os.environ)
+if sys.argv[3] == 'true' and count != 1:
+    raise SystemExit('单机测试要求 node_count=1；当前环境标记为多节点，请检查 MA_NUM_HOSTS / VC_WORKER_NUM。')
+print(Path(sys.argv[2]).expanduser().resolve() / f'node-{rank:05d}-of-{count:05d}')
+PY
+)
+asset() {
+    [[ -n $1 && $1 != /* && $1 != *://* && /$1/ != */../* ]] || die "模型/缓存参数必须为安全的相对路径：$1"
+    printf '%s/%s' "$2" "$1"
+}
+export ICON_PYTHON_BIN="${ICON_PYTHON:-$PYTHON_BIN}"
+export OCR_PYTHON_BIN="${OCR_PYTHON:-$PYTHON_BIN}"
+unset ICON_DEVICE FACE_OVERLAP_DIR
+if [[ -n $FACE_OVERLAP_REL ]]; then
+    FACE_OVERLAP_DIR="$(asset "$FACE_OVERLAP_REL" "$NODE_WORK_DIR/workspace")"
+    export FACE_OVERLAP_DIR
+fi
+case "$TASK_NAME" in
+    shot_detection) STAGE_ARGS=("${SHOT_ARGS[@]}") ;;
+    one_shot_process) STAGE_ARGS=("${ONE_SHOT_ARGS[@]}") ;;
+    identity_matching) STAGE_ARGS=("${IDENTITY_ARGS[@]}") ;;
+    index_add) STAGE_ARGS=("${INDEX_ARGS[@]}") ;;
+    generate_training_pairs)
+        [[ -n $FACE_OVERLAP_REL || $DRY_RUN == true ]] || die 'Stage 5 必须先填写 FACE_OVERLAP_REL'
+        STAGE_ARGS=("${PAIR_ARGS[@]}") ;;
+    *) die "不支持的 TASK_NAME：$TASK_NAME" ;;
+esac
+export PYTHON_BIN
+COMMAND=("$PYTHON_BIN" "$ROOT/scripts/modelarts_obs.py"
+    --task "$TASK_NAME" --runtime "$RUNTIME" --input-format "$INPUT_FORMAT"
+    --data-url "$DATA_URL" --model-url "" --train-url "$TRAIN_URL"
+    --work-dir "$WORK_DIR" --devices "$DEVICES"
+    --max-videos "$MAX_VIDEOS"
+    --workers-per-device "$WORKERS_PER_DEVICE" --copy-threads "$COPY_THREADS"
+    --python "$PYTHON_BIN")
+COMMAND+=(
+    --model-asset "TRANSNETV2_CHECKPOINT=$TRANSNETV2_URL"
+    --model-asset "ICON_MODEL_PATH=$ICON_MODEL_URL"
+    --model-asset "OCR_DET_MODEL_DIR=$OCR_DET_MODEL_URL"
+    --model-asset "OCR_REC_MODEL_DIR=$OCR_REC_MODEL_URL"
+    --model-asset "SAM3_CHECKPOINT=$SAM3_URL"
+    --model-asset "DINO_MODEL=$DINO_URL"
+    --model-asset "YOLO11_POSE_CHECKPOINT=$YOLO_POSE_URL"
+    --model-asset "INSIGHTFACE_ROOT=$INSIGHTFACE_URL"
+    --model-asset "DECA_MODEL_PATH=$DECA_URL"
+    --model-asset "CLIB_CHECKPOINT=$CLIB_CHECKPOINT_URL"
+    --model-asset "CLIB_MODEL_ROOT=$CLIB_SOURCE_URL"
+)
+# 传入明确的清单 URL，避免环境里旧 INPUT_JSONL_URL 覆盖本脚本的空值设置。
+COMMAND+=(--input-jsonl-url "${INPUT_JSONL_URL:-${DATA_URL%/}/meta.jsonl}")
+[[ $RESUME == false ]] || COMMAND+=(--resume)
+[[ $DRY_RUN == false ]] || COMMAND+=(--dry-run)
+[[ $SINGLE_NODE_TEST == false ]] || COMMAND+=(--single-node)
+COMMAND+=(-- "${STAGE_ARGS[@]}" "${EXTRA_STAGE_ARGS[@]}")
+exec "${COMMAND[@]}"
