@@ -1,1 +1,11 @@
-command -v ffmpeg ffmpeg -hide_banner -encoders 2>&1 | grep -E 'libx264|openh264|mpeg4|h264'
+Error splitting the argument list: Option not found
+[ma-user@notebook-3631d04a-cf2f-4e58-962a-7808fda6fbed HUAWEI_CrossPairDataset-main]$ command -v ffmpeg ffmpeg -hide_banner -encoders 2>&1 | grep -E 'libx264|openh264|mpeg4|h264'
+[ma-user@notebook-3631d04a-cf2f-4e58-962a-7808fda6fbed HUAWEI_CrossPairDataset-main]$ command -v ffmpeg
+/usr/local/ffmpeg/bin/ffmpeg
+[ma-user@notebook-3631d04a-cf2f-4e58-962a-7808fda6fbed HUAWEI_CrossPairDataset-main]$ ffmpeg -hide_banner -encoders 2>&1 | grep -E 'libx264|openh264|mpeg4|h264'
+ V..... h264_v4l2m2m         V4L2 mem2mem H.264 encoder wrapper (codec h264)
+ V.S... mpeg4                MPEG-4 part 2
+ V..... mpeg4_v4l2m2m        V4L2 mem2mem MPEG4 encoder wrapper (codec mpeg4)
+ V..... msmpeg4v2            MPEG-4 part 2 Microsoft variant version 2
+ V..... msmpeg4              MPEG-4 part 2 Microsoft variant version 3 (codec msmpeg4v3)
+[ma-user@notebook-3631d04a-cf2f-4e58-962a-7808fda6fbed HUAWEI_CrossPairDataset-main]$ 
