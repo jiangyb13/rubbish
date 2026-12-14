@@ -1,7 +1,1 @@
-Traceback (most recent call last):
-  File "/data/huanan/code/jwx1416454/20261213/HUAWEI_CrossPairDataset-main/scripts/modelarts_obs.py", line 442, in execute_locked
-    local_rows = prepare_test_clips(local_rows, args.test_clip_seconds, work, diagnostics)
-                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/data/huanan/code/jwx1416454/20261213/HUAWEI_CrossPairDataset-main/scripts/modelarts_obs.py", line 324, in prepare_test_clips
-    raise RuntimeError(f"Test clip failed for {row['video_id']}: exit={result.returncode}; log={log}")
-RuntimeError: Test clip failed for part_0000_802a8817-d105-4c17-aea8-0b999ccb85fb_85d110ec052c: exit=1; log=/cache/crosspair/single-node-tests/910b-smoke001/node-00000-of-00001/attempts/770eeabaf99f4437a372eb0ada0b333f/clip_000000.log
+tail -n 100 /cache/crosspair/single-node-tests/910b-smoke001/node-00000-of-00001/attempts/770eeabaf99f4437a372eb0ada0b333f/clip_000000.log
