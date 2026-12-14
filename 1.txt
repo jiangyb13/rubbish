@@ -1,38 +1,27 @@
-[OBS upload] shot_detection: part_0000_9f193a49-f3e9-47f7-92c5-4c5efb255651_a3c875451b29; uploaded=20
-[OBS upload] shot_detection: part_0000_8abbf085-f917-4162-ae9a-dc8d50c58eb0_55b38643407c; uploaded=23
-[OBS upload] shot_detection: part_0000_5f46ac22-87b2-4bca-9a17-5e5f9abd2c38_23f6dd3b550b; uploaded=23
-[OBS upload] shot_detection: part_0000_9281437e-a7e9-425b-acda-d73811d6af5e_41a20791efed; uploaded=20
-[OBS upload] shot_detection: part_0000_802a8817-d105-4c17-aea8-0b999ccb85fb_85d110ec052c; uploaded=23
-[OBS upload] shot_detection: part_0000_e038ecb1-6084-4800-a8da-0b96b118ab54_a818d4dfc3bc; uploaded=17
-[OBS] Stage 1/6 completed: shot_detection; exit=0; log=/cache/crosspair/single-node-tests/910b-smoke15s001/node-00000-of-00001/attempts/4dcf1c5c35104957918e9921ee11371a/01_shot_detection.log
-[OBS upload] Stage checkpoint shot_detection: completed; new/changed files=17
-[OBS] Stage 2/6 starting: one_shot_process
-[OBS] Starting local stage; launcher output: /cache/crosspair/single-node-tests/910b-smoke15s001/node-00000-of-00001/attempts/4dcf1c5c35104957918e9921ee11371a/02_one_shot_process.log
-[OBS upload] one_shot_process: part_0000_9f193a49-f3e9-47f7-92c5-4c5efb255651_a3c875451b29_shot_0000; uploaded=1
-[OBS upload] one_shot_process: part_0000_9f193a49-f3e9-47f7-92c5-4c5efb255651_a3c875451b29_shot_0005; uploaded=1
-[OBS upload] one_shot_process: part_0000_9f193a49-f3e9-47f7-92c5-4c5efb255651_a3c875451b29; uploaded=1
-[OBS upload] one_shot_process: part_0000_8abbf085-f917-4162-ae9a-dc8d50c58eb0_55b38643407c_shot_0003; uploaded=224
-[OBS upload] one_shot_process: part_0000_8abbf085-f917-4162-ae9a-dc8d50c58eb0_55b38643407c; uploaded=1
-[OBS upload] one_shot_process: part_0000_e038ecb1-6084-4800-a8da-0b96b118ab54_a818d4dfc3bc_shot_0002; uploaded=1890
-[OBS upload] one_shot_process: part_0000_e038ecb1-6084-4800-a8da-0b96b118ab54_a818d4dfc3bc; uploaded=1
-[OBS upload] one_shot_process: part_0000_802a8817-d105-4c17-aea8-0b999ccb85fb_85d110ec052c_shot_0001; uploaded=3416
-[OBS upload] one_shot_process: part_0000_802a8817-d105-4c17-aea8-0b999ccb85fb_85d110ec052c_shot_0002; uploaded=670
-[OBS upload] one_shot_process: part_0000_802a8817-d105-4c17-aea8-0b999ccb85fb_85d110ec052c; uploaded=1
-[OBS] Stage 2/6 failed: one_shot_process; exit=1; log=/cache/crosspair/single-node-tests/910b-smoke15s001/node-00000-of-00001/attempts/4dcf1c5c35104957918e9921ee11371a/02_one_shot_process.log
-[OBS upload] Stage checkpoint one_shot_process: failed; new/changed files=3868
-[OBS upload] Stage checkpoint final: failed; new/changed files=1
-INFO:root:List OBS time cost: 0.07 seconds.
-INFO:root:Copy parallel total time cost: 0.33 seconds.
-[OBS] Node 0/1 exit=1; local diagnostics=/cache/crosspair/single-node-tests/910b-smoke15s001/node-00000-of-00001/attempts/4dcf1c5c35104957918e9921ee11371a; OBS=s3://bucket-8713-huanan/code/jwx1416454//20261213/crosspair-results/run001/single-node-tests/910b-smoke15s001/node-00000-of-00001
-[ma-user@notebook-3631d04a-cf2f-4e58-962a-7808fda6fbed HUAWEI_CrossPairDataset-main]$ bash run_modelarts_job.sh --single-node-test
-INFO:root:Using MoXing-v2.3.7-eadf950b
-INFO:root:Using OBS-Python-SDK-3.25.3
-INFO:root:Using OBS-C-SDK-2.23.1
-[OBS] Sample limit: first 8 manifest videos (max=8); first 15s per video
-INFO:root:Listing OBS: 1000
-[OBS] ERROR: Local workspace is nonempty; use a fresh container at the same work-dir for resume
-INFO:root:List OBS time cost: 0.02 seconds.
-INFO:root:Copy parallel total time cost: 0.30 seconds.
-[OBS] Node 0/1 exit=1; local diagnostics=/cache/crosspair/single-node-tests/910b-smoke15s001/node-00000-of-00001/attempts/777346a9404142ef8d80a60349f9b5db; OBS=s3://bucket-8713-huanan/code/jwx1416454//20261213/crosspair-results/run001/single-node-tests/910b-smoke15s001/node-00000-of-00001
-[ma-user@notebook-3631d04a-cf2f-4e58-962a-7808fda6fbed HUAWEI_CrossPairDataset-main]$ ^C
-[ma-user@notebook-3631d04a-cf2f-4e58-962a-7808fda6fbed HUAWEI_CrossPairDataset-main]$ 
+Traceback (most recent call last):
+  File "/home/ma-user/modelarts/user-job-dir/HUAWEI_CrossPairDataset-main/scripts/modelarts_obs.py", line 474, in execute_locked
+    directory_input.write_manifest(args.data_url, client, manifest,
+  File "/home/ma-user/modelarts/user-job-dir/HUAWEI_CrossPairDataset-main/scripts/modelarts_directory.py", line 72, in write_manifest
+    rows = discover(root, client, suffixes, recursive)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ma-user/modelarts/user-job-dir/HUAWEI_CrossPairDataset-main/scripts/modelarts_directory.py", line 47, in discover
+    for entry in client.list_directory(root, recursive=recursive, skip_dir=True):
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ma-user/anaconda3/envs/PyTorch-2.6.0/lib/python3.11/site-packages/moxing/framework/util/runtime.py", line 319, in wrapped_func
+    return func(*args, **kwargs)  # not recording
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ma-user/anaconda3/envs/PyTorch-2.6.0/lib/python3.11/site-packages/moxing/framework/file/file_io.py", line 1621, in list_directory
+    results = _list_directory_obs(bucket_name, object_key, recursive,
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ma-user/anaconda3/envs/PyTorch-2.6.0/lib/python3.11/site-packages/moxing/framework/file/file_io.py", line 1644, in _list_directory_obs
+    ret = _list_directory_obs_recursively(bucket_name, object_key, remove_sep, skip_file, skip_dir)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ma-user/anaconda3/envs/PyTorch-2.6.0/lib/python3.11/site-packages/moxing/framework/file/file_io.py", line 2052, in _list_directory_obs_recursively
+    ret, _ = _list_directory_obs_recursively_with_total_size(bucket_name,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ma-user/anaconda3/envs/PyTorch-2.6.0/lib/python3.11/site-packages/moxing/framework/file/file_io.py", line 2003, in _list_directory_obs_recursively_with_total_size
+    resp = _retryable_call('listObjects', bucket_name, prefix=object_key,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ma-user/anaconda3/envs/PyTorch-2.6.0/lib/python3.11/site-packages/moxing/framework/file/file_io.py", line 917, in _retryable_call
+    raise MoxFileNotExistsException(resp, 'file or directory or bucket not found.')
+moxing.framework.file.file_io.MoxFileNotExistsException: [Errno {'status': 404, 'reason': 'Not Found', 'errorCode': 'NoSuchBucket', 'errorMessage': 'The specified bucket does not exist', 'body': '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Error><Code>NoSuchBucket</Code><Message>The specified bucket does not exist</Message><RequestId>000001A2746E663191885BF8CB404F58</RequestId><HostId>q/8J0doM+iYjL9wluYiA1oGQ2cwZptcipl6vfhGcKwv/SRs+U8F+F3C+6DQPsrH4</HostId><BucketName>bucket-9861-guiyang</BucketName></Error>', 'requestId': '000001A2746E663191885BF8CB404F58', 'hostId': 'q/8J0doM+iYjL9wluYiA1oGQ2cwZptcipl6vfhGcKwv/SRs+U8F+F3C+6DQPsrH4', 'header': [('date', 'Mon, 14 Dec 2026 12:02:01 GMT'), ('content-type', 'application/xml'), ('content-length', '329'), ('connection', 'close'), ('x-reserved', 'amazon, aws and amazon web services are trademarks or registered trademarks of Amazon Technologies, Inc'), ('request-id', '000001A2746E663191885BF8CB404F58'), ('id-2', '36AAAQAAEAABAAAQAAEAABAAAQAAEAABAAAaI=AAAAAAAAAAAAAAAAAAAAAAAAAA')]}] file or directory or bucket not found.
