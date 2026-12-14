@@ -1,7 +1,153 @@
-Traceback (most recent call last):
-  File "/home/ma-user/modelarts/user-job-dir/HUAWEI_CrossPairDataset-main/scripts/modelarts_obs.py", line 314, in execute_locked
-    plan = zip_input.archive_plan(rows, args.data_url, client) if input_format == 'zip' else None
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/ma-user/modelarts/user-job-dir/HUAWEI_CrossPairDataset-main/scripts/modelarts_zip.py", line 102, in archive_plan
-    raise ValueError(f'Part {part}: expected one ZIP, found {len(choices) + len(splits)}: '
-ValueError: Part 994: expected one ZIP, found 0: whole=[], split=[]; looked under s3://bucket-4931-huanan/data/AIGC_VIDEO/TRAIN_DATA_I2V/video_720p/video_720p_15min_9 for part_NNNN.zip or part_NNNN.zip.part00-NN
+[GCC 10.3.1]
+[ModelArts 配置] 已接收平台参数 --train_url；管线结果仍使用 Bash 中的 TRAIN_URL，本参数不覆盖它。
+INFO:root:Using MoXing-v2.3.7-eadf950b
+INFO:root:Using OBS-Python-SDK-3.25.3
+INFO:root:Using OBS-C-SDK-2.23.1
+INFO:root:Listing OBS: 1000
+[OBS] Node 0/15: 6700/100000 videos
+[ZIP] Node 0/15: 1/67 s3://bucket-4931-huanan/data/AIGC_VIDEO/TRAIN_DATA_I2V/video_720p/video_720p_15min_9/part_0000.zip (100 videos)
+[ZIP] Node 0/15: 2/67 s3://bucket-4931-huanan/data/AIGC_VIDEO/TRAIN_DATA_I2V/video_720p/video_720p_15min_9/part_0015.zip (100 videos)
+[ZIP] Node 0/15: 3/67 s3://bucket-4931-huanan/data/AIGC_VIDEO/TRAIN_DATA_I2V/video_720p/video_720p_15min_9/part_0030.zip (100 videos)
+[ZIP] Node 0/15: 4/67 s3://bucket-4931-huanan/data/AIGC_VIDEO/TRAIN_DATA_I2V/video_720p/video_720p_15min_9/part_0045.zip (100 videos)
+[ZIP] Node 0/15: 5/67 s3://bucket-4931-huanan/data/AIGC_VIDEO/TRAIN_DATA_I2V/video_720p/video_720p_15min_9/part_0060.zip (100 videos)
+[ZIP] Node 0/15: 6/67 s3://bucket-4931-huanan/data/AIGC_VIDEO/TRAIN_DATA_I2V/video_720p/video_720p_15min_9/part_0075.zip (100 videos)
+[ZIP] Node 0/15: 7/67 s3://bucket-4931-huanan/data/AIGC_VIDEO/TRAIN_DATA_I2V/video_720p/video_720p_15min_9/part_0090.zip (100 videos)
+[ZIP] Node 0/15: 8/67 s3://bucket-4931-huanan/data/AIGC_VIDEO/TRAIN_DATA_I2V/video_720p/video_720p_15min_9/part_0105.zip (100 videos)
+[ZIP] Node 0/15: 9/67 s3://bucket-4931-huanan/data/AIGC_VIDEO/TRAIN_DATA_I2V/video_720p/video_720p_15min_9/part_0120.zip (100 videos)
+[ZIP] Node 0/15: 10/67 s3://bucket-4931-huanan/data/AIGC_VIDEO/TRAIN_DATA_I2V/video_720p/video_720p_15min_9/part_0135.zip (100 videos)
+[ZIP] Node 0/15: 11/67 s3://bucket-4931-huanan/data/AIGC_VIDEO/TRAIN_DATA_I2V/video_720p/video_720p_15min_9/part_0150.zip (100 videos)
+[ZIP] Node 0/15: 12/67 s3://bucket-4931-huanan/data/AIGC_VIDEO/TRAIN_DATA_I2V/video_720p/video_720p_15min_9/part_0165.zip (100 videos)
+[ZIP] Node 0/15: 13/67 s3://bucket-4931-huanan/data/AIGC_VIDEO/TRAIN_DATA_I2V/video_720p/video_720p_15min_9/part_0180.zip (100 videos)
+[ZIP] Node 0/15: 14/67 s3://bucket-4931-huanan/data/AIGC_VIDEO/TRAIN_DATA_I2V/video_720p/video_720p_15min_9/part_0195.zip (100 videos)
+[ZIP] Node 0/15: 15/67 s3://bucket-4931-huanan/data/AIGC_VIDEO/TRAIN_DATA_I2V/video_720p/video_720p_15min_9/part_0210.zip (100 videos)
+[ZIP] Node 0/15: 16/67 s3://bucket-4931-huanan/data/AIGC_VIDEO/TRAIN_DATA_I2V/video_720p/video_720p_15min_9/part_0225.zip (100 videos)
+[ZIP] Node 0/15: 17/67 s3://bucket-4931-huanan/data/AIGC_VIDEO/TRAIN_DATA_I2V/video_720p/video_720p_15min_9/part_0240.zip (100 videos)
+[ZIP] Node 0/15: 18/67 s3://bucket-4931-huanan/data/AIGC_VIDEO/TRAIN_DATA_I2V/video_720p/video_720p_15min_9/part_0255.zip (100 videos)
+[ZIP] Node 0/15: 19/67 s3://bucket-4931-huanan/data/AIGC_VIDEO/TRAIN_DATA_I2V/video_720p/video_720p_15min_9/part_0270.zip (100 videos)
+[ZIP] Node 0/15: 20/67 s3://bucket-4931-huanan/data/AIGC_VIDEO/TRAIN_DATA_I2V/video_720p/video_720p_15min_9/part_0285.zip (100 videos)
+[ZIP] Node 0/15: 21/67 s3://bucket-4931-huanan/data/AIGC_VIDEO/TRAIN_DATA_I2V/video_720p/video_720p_15min_9/part_0300.zip (100 videos)
+[ZIP] Node 0/15: 22/67 s3://bucket-4931-huanan/data/AIGC_VIDEO/TRAIN_DATA_I2V/video_720p/video_720p_15min_9/part_0315.zip (100 videos)
+[ZIP] Node 0/15: 23/67 s3://bucket-4931-huanan/data/AIGC_VIDEO/TRAIN_DATA_I2V/video_720p/video_720p_15min_9/part_0330.zip (100 videos)
+[ZIP] Node 0/15: 24/67 s3://bucket-4931-huanan/data/AIGC_VIDEO/TRAIN_DATA_I2V/video_720p/video_720p_15min_9/part_0345.zip (100 videos)
+[ZIP] Node 0/15: 25/67 s3://bucket-4931-huanan/data/AIGC_VIDEO/TRAIN_DATA_I2V/video_720p/video_720p_15min_9/part_0360.zip (100 videos)
+[ZIP] Node 0/15: 26/67 s3://bucket-4931-huanan/data/AIGC_VIDEO/TRAIN_DATA_I2V/video_720p/video_720p_15min_9/part_0375.zip (100 videos)
+[ZIP] Node 0/15: 27/67 s3://bucket-4931-huanan/data/AIGC_VIDEO/TRAIN_DATA_I2V/video_720p/video_720p_15min_9/part_0390.zip (100 videos)
+[ZIP] Node 0/15: 28/67 s3://bucket-4931-huanan/data/AIGC_VIDEO/TRAIN_DATA_I2V/video_720p/video_720p_15min_9/part_0405.zip (100 videos)
+[ZIP] Node 0/15: 29/67 s3://bucket-4931-huanan/data/AIGC_VIDEO/TRAIN_DATA_I2V/video_720p/video_720p_15min_9/part_0420.zip (100 videos)
+[ZIP] Node 0/15: 30/67 s3://bucket-4931-huanan/data/AIGC_VIDEO/TRAIN_DATA_I2V/video_720p/video_720p_15min_9/part_0435.zip (100 videos)
+[ZIP] Node 0/15: 31/67 s3://bucket-4931-huanan/data/AIGC_VIDEO/TRAIN_DATA_I2V/video_720p/video_720p_15min_9/part_0450.zip (100 videos)
+[ZIP] Node 0/15: 32/67 s3://bucket-4931-huanan/data/AIGC_VIDEO/TRAIN_DATA_I2V/video_720p/video_720p_15min_9/part_0465.zip (100 videos)
+[ZIP] Node 0/15: 33/67 s3://bucket-4931-huanan/data/AIGC_VIDEO/TRAIN_DATA_I2V/video_720p/video_720p_15min_9/part_0480.zip (100 videos)
+[ZIP] Node 0/15: 34/67 s3://bucket-4931-huanan/data/AIGC_VIDEO/TRAIN_DATA_I2V/video_720p/video_720p_15min_9/part_0495.zip (100 videos)
+[ZIP] Node 0/15: 35/67 s3://bucket-4931-huanan/data/AIGC_VIDEO/TRAIN_DATA_I2V/video_720p/video_720p_15min_9/part_0510.zip (100 videos)
+[ZIP] Node 0/15: 36/67 s3://bucket-4931-huanan/data/AIGC_VIDEO/TRAIN_DATA_I2V/video_720p/video_720p_15min_9/part_0525.zip (100 videos)
+[ZIP] Node 0/15: 37/67 s3://bucket-4931-huanan/data/AIGC_VIDEO/TRAIN_DATA_I2V/video_720p/video_720p_15min_9/part_0540.zip (100 videos)
+[ZIP] Node 0/15: 38/67 s3://bucket-4931-huanan/data/AIGC_VIDEO/TRAIN_DATA_I2V/video_720p/video_720p_15min_9/part_0555.zip (100 videos)
+[ZIP] Node 0/15: 39/67 s3://bucket-4931-huanan/data/AIGC_VIDEO/TRAIN_DATA_I2V/video_720p/video_720p_15min_9/part_0570.zip (100 videos)
+[ZIP] Node 0/15: 40/67 s3://bucket-4931-huanan/data/AIGC_VIDEO/TRAIN_DATA_I2V/video_720p/video_720p_15min_9/part_0585.zip (100 videos)
+[ZIP] Node 0/15: 41/67 s3://bucket-4931-huanan/data/AIGC_VIDEO/TRAIN_DATA_I2V/video_720p/video_720p_15min_9/part_0600.zip (100 videos)
+[ZIP] Node 0/15: 42/67 s3://bucket-4931-huanan/data/AIGC_VIDEO/TRAIN_DATA_I2V/video_720p/video_720p_15min_9/part_0615.zip (100 videos)
+[ZIP] Node 0/15: 43/67 s3://bucket-4931-huanan/data/AIGC_VIDEO/TRAIN_DATA_I2V/video_720p/video_720p_15min_9/part_0630.zip (100 videos)
+[ZIP] Node 0/15: 44/67 s3://bucket-4931-huanan/data/AIGC_VIDEO/TRAIN_DATA_I2V/video_720p/video_720p_15min_9/part_0645.zip (100 videos)
+[ZIP] Node 0/15: 45/67 s3://bucket-4931-huanan/data/AIGC_VIDEO/TRAIN_DATA_I2V/video_720p/video_720p_15min_9/part_0660.zip (100 videos)
+[ZIP] Node 0/15: 46/67 s3://bucket-4931-huanan/data/AIGC_VIDEO/TRAIN_DATA_I2V/video_720p/video_720p_15min_9/part_0675.zip (100 videos)
+[ZIP] Node 0/15: 47/67 s3://bucket-4931-huanan/data/AIGC_VIDEO/TRAIN_DATA_I2V/video_720p/video_720p_15min_9/part_0690.zip (100 videos)
+[ZIP] Node 0/15: 48/67 s3://bucket-4931-huanan/data/AIGC_VIDEO/TRAIN_DATA_I2V/video_720p/video_720p_15min_9/part_0705.zip (100 videos)
+[ZIP] Node 0/15: 49/67 s3://bucket-4931-huanan/data/AIGC_VIDEO/TRAIN_DATA_I2V/video_720p/video_720p_15min_9/part_0720.zip (100 videos)
+[ZIP] Node 0/15: 50/67 s3://bucket-4931-huanan/data/AIGC_VIDEO/TRAIN_DATA_I2V/video_720p/video_720p_15min_9/part_0735.zip (100 videos)
+[ZIP] Node 0/15: 51/67 s3://bucket-4931-huanan/data/AIGC_VIDEO/TRAIN_DATA_I2V/video_720p/video_720p_15min_9/part_0750.zip (100 videos)
+[ZIP] Node 0/15: 52/67 s3://bucket-4931-huanan/data/AIGC_VIDEO/TRAIN_DATA_I2V/video_720p/video_720p_15min_9/part_0765.zip (100 videos)
+[ZIP] Node 0/15: 53/67 s3://bucket-4931-huanan/data/AIGC_VIDEO/TRAIN_DATA_I2V/video_720p/video_720p_15min_9/part_0780.zip (100 videos)
+[ZIP] Node 0/15: 54/67 s3://bucket-4931-huanan/data/AIGC_VIDEO/TRAIN_DATA_I2V/video_720p/video_720p_15min_9/part_0795.zip (100 videos)
+[ZIP] Node 0/15: 55/67 s3://bucket-4931-huanan/data/AIGC_VIDEO/TRAIN_DATA_I2V/video_720p/video_720p_15min_9/part_0810.zip (100 videos)
+[ZIP] Node 0/15: 56/67 s3://bucket-4931-huanan/data/AIGC_VIDEO/TRAIN_DATA_I2V/video_720p/video_720p_15min_9/part_0825.zip (100 videos)
+[ZIP] Node 0/15: 57/67 s3://bucket-4931-huanan/data/AIGC_VIDEO/TRAIN_DATA_I2V/video_720p/video_720p_15min_9/part_0840.zip (100 videos)
+[ZIP] Node 0/15: 58/67 s3://bucket-4931-huanan/data/AIGC_VIDEO/TRAIN_DATA_I2V/video_720p/video_720p_15min_9/part_0855.zip (100 videos)
+[ZIP] Node 0/15: 59/67 s3://bucket-4931-huanan/data/AIGC_VIDEO/TRAIN_DATA_I2V/video_720p/video_720p_15min_9/part_0870.zip (100 videos)
+[ZIP] Node 0/15: 60/67 s3://bucket-4931-huanan/data/AIGC_VIDEO/TRAIN_DATA_I2V/video_720p/video_720p_15min_9/part_0885.zip (100 videos)
+[ZIP] Node 0/15: 61/67 s3://bucket-4931-huanan/data/AIGC_VIDEO/TRAIN_DATA_I2V/video_720p/video_720p_15min_9/part_0900.zip (100 videos)
+[ZIP] Node 0/15: 62/67 s3://bucket-4931-huanan/data/AIGC_VIDEO/TRAIN_DATA_I2V/video_720p/video_720p_15min_9/part_0915.zip (100 videos)
+[ZIP] Node 0/15: 63/67 s3://bucket-4931-huanan/data/AIGC_VIDEO/TRAIN_DATA_I2V/video_720p/video_720p_15min_9/part_0930.zip (100 videos)
+[ZIP] Node 0/15: 64/67 s3://bucket-4931-huanan/data/AIGC_VIDEO/TRAIN_DATA_I2V/video_720p/video_720p_15min_9/part_0945.zip (100 videos)
+[ZIP] Node 0/15: 65/67 s3://bucket-4931-huanan/data/AIGC_VIDEO/TRAIN_DATA_I2V/video_720p/video_720p_15min_9/part_0960.zip (100 videos)
+[ZIP] Node 0/15: 66/67 s3://bucket-4931-huanan/data/AIGC_VIDEO/TRAIN_DATA_I2V/video_720p/video_720p_15min_9/part_0975.zip (100 videos)
+The diag job starts. Please wait. Job id: [20261214085140798637_505d8eb2-2a6c-4c9e-95e1-6c77628b1d15], run log file is [ascend_faultdiag_232265.log].
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+|                                                                                     Ascend-fd Fault-Diag Report                                                                                      |
++--------------+------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+|   版本信息   |    类型    | 版本                                                                                                                                                                     |
++--------------+------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+|              | Fault-Diag | 26.1.0.post20260721154651                                                                                                                                                |
++--------------+------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| 根因节点分析 |    类型    | 描述                                                                                                                                                                     |
++--------------+------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+|              |    说明    | 1. 未诊断出根因节点，故障事件分析将尝试检测全部设备                                                                                                                      |
+|              |            | 2. 注：根因节点过多，仅展示16条，已按报错时间排序。所有根因节点可在diag_report.json中查询。                                                                              |
++--------------+------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+|              |  根因节点  | ['worker-0 device-0', 'worker-0 device-3', 'worker-1 device-0', 'worker-1 device-2', 'worker-1 device-7', 'worker-2 device-0', 'worker-2 device-1', 'worker-2 device-6', |
+|              |            |  'worker-2 device-7', 'worker-4 device-2', 'worker-4 device-3', 'worker-4 device-4', 'worker-4 device-5', 'worker-5 device-2', 'worker-6 device-3', 'worker-7 device-2', |
+|              |            |  '...']                                                                                                                                                                  |
+|              |  现象描述  | 当前训练作业有14/15个worker报错。芯片OS初始化启动完成，包括冷复位和热复位，通常是设备故障或版本升级导致的冷复位或热复位。                                                |
++--------------+------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| 故障事件分析 |    类型    | 描述                                                                                                                                                                     |
++--------------+------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+|              |    说明    | 1. 诊断出多个故障，已按照优先级排序，请重点排查靠前的故障                                                                                                                |
+|              |            | 2. 注：部分故障的故障设备过多，仅展示16条。所有故障设备可在diag_report.json中查询。                                                                                      |
++--------------+------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+| 疑似根因故障 |   状态码   | 0x8C2FA009                                                                                                                                                               |
+|              |  故障分类  | 类型:Hardware 组件:NPU 模块:OS                                                                                                                                           |
+|              |  故障设备  | ['worker-0 device-0', 'worker-0 device-3', 'worker-1 device-0', 'worker-1 device-2', 'worker-1 device-7', 'worker-2 device-0', 'worker-2 device-1', 'worker-2 device-6', |
+|              |            |  'worker-2 device-7', 'worker-4 device-2', 'worker-4 device-3', 'worker-4 device-4', 'worker-4 device-5', 'worker-5 device-2', 'worker-6 device-3', 'worker-7 device-2', |
+|              |            |  '...']                                                                                                                                                                  |
+|              |  故障名称  | 芯片初始化启动完成                                                                                                                                                       |
+|              |  故障描述  | 当前训练作业有14/15个worker报错。芯片OS初始化启动完成，包括冷复位和热复位，通常是设备故障或版本升级导致的冷复位或热复位。                                                |
+|              |  建议方案  | 1. 无需操作。                                                                                                                                                            |
+|              |  关键日志  | [EVENT] DRV(2557,dms_poll_task):1970-01-01-00:00:11.652.245 [dms_event.c:1392][fault_manager][   10.712480] event_id=0x8c2fa009; device_id=0; node_type=0x617[OS_Linux]; |
+|              |            |  node_id=1; sub_node_id=0; event_type=0x9[OS init]; severity=0[OK]; assertion=2[One time event]; description=[OS init]; os_id=0; event_serial_num=1; notify_serial_num=0 |
+|              |            | ; event_raised_time=10652 ms.                                                                                                                                            |
++--------------+------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+|              |   状态码   | 0x80CB8009                                                                                                                                                               |
+|              |  故障分类  | 类型:Software/Hardware 组件:NPU 模块:AIV                                                                                                                                 |
+|              |  故障设备  | ['worker-8 device-1']                                                                                                                                                    |
+|              |  故障名称  | AICore中向量运算单元AI Vector访问总线错误                                                                                                                                |
+|              |  故障描述  | 当前训练作业有1/15个worker报错。AICore中向量运算单元AI Vector访问总线错误                                                                                                |
+|              |  建议方案  | 1. 建议AI任务退出重新执行                                                                                                                                                |
+|              |            | 2. 请对问题device执行aicore压测用例                                                                                                                                      |
+|              |  关键日志  | [EVENT] DRV(2557,dms_poll_task):2026-07-20-04:15:16.164.915 [dms_event.c:1392][fault_manager][431630.028443] event_id=0x80cb8009; device_id=0; node_type=0x65[AIV]; node |
+|              |            | _id=9; sub_node_id=0; event_type=0x9[bus error, probably caused by software]; severity=1[Warning]; assertion=1[Event occur]; description=[AIV 0x1706]; os_id=0; event_se |
+|              |            | rial_num=2; notify_serial_num=0; event_raised_time=431629965 ms.                                                                                                         |
++--------------+------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+|              |   状态码   | AISW_CANN_DRV_DEV_006                                                                                                                                                    |
+|              |  故障分类  | 类型:Software 组件:CANN 模块:DRV                                                                                                                                         |
+|              |  故障设备  | ['worker-5 device-1', 'worker-5 device-2', 'worker-5 device-4']                                                                                                          |
+|              |  故障名称  | host与device进程绑定失败_无进程                                                                                                                                          |
+|              |  故障描述  | 当前训练作业有1/15个worker报错。device进程未启动，绑定失败。                                                                                                             |
+|              |  建议方案  | 1. 绑定时，device侧进程未启动；                                                                                                                                          |
+|              |  关键日志  | [ERROR] KERNEL(3874,sklogd):2026-07-29-11:11:33.098.367 [klogd.c:247][1204674.486832] [ascend] [ERROR] [devdrv] [devdrv_bind_hostpid 894] <tsdaemon:4051,6150> wait proc |
+|              |            | ess init failed. (ret=-3; dev_pid=6151; dev_tgid=6151)                                                                                                                   |
++--------------+------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+|              |   状态码   | AISW_CANN_DRV_DEV_007                                                                                                                                                    |
+|              |  故障分类  | 类型:Software 组件:CANN 模块:DRV                                                                                                                                         |
+|              |  故障设备  | ['worker-5 device-0']                                                                                                                                                    |
+|              |  故障名称  | host与device进程绑定失败_超时                                                                                                                                            |
+|              |  故障描述  | 当前训练作业有1/15个worker报错。device进程启动但未初始化成功，绑定失败。                                                                                                 |
++--------------+------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+|              |   状态码   | AISW_CANN_DRV_SVM_001                                                                                                                                                    |
+|              |  故障分类  | 类型:Software 组件:CANN 模块:DRV                                                                                                                                         |
+|              |  故障设备  | ['worker-1 device-4']                                                                                                                                                    |
+|              |  故障名称  | drvMemDeviceOpen打开内存设备失败_cp进程退出                                                                                                                              |
+|              |  故障描述  | 当前训练作业有1/15个worker报错。cp进程退出。                                                                                                                             |
++--------------+------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+|              |   状态码   | Comp_OS_Kernel_Mem_07                                                                                                                                                    |
+|              |  故障分类  | 类型:Software 组件:HostOS 模块:OS                                                                                                                                        |
+|              |  故障设备  | ['worker-3']                                                                                                                                                             |
+|              |  故障名称  | cgroup中进程超规格或泄漏导致cgroup内存不足                                                                                                                               |
+|              |  故障描述  | 当前训练作业有1/15个worker报错。cgroup中进程超规格或泄漏导致cgroup内存不足。                                                                                             |
++--------------+------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+|              |   状态码   | Comp_OS_Service_Container_05                                                                                                                                             |
+|              |  故障分类  | 类型:Software 组件:HostOS 模块:OS                                                                                                                                        |
+|              |  故障设备  | ['worker-3']                                                                                                                                                             |
+|              |  故障名称  | 容器异常退出                                                                                                                                                             |
+|              |  故障描述  | 当前训练作业有1/15个worker报错。业务容器主进程异常退出。                                                                                                                 |
++--------------+------------+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+The diag job is complete.
