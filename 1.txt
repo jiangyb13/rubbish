@@ -1,50 +1,38 @@
-
-
-Saving ID 5 Frames:  15%|█▍        | 8/54 [00:29<02:41,  3.50s/it][A  [!] Skipping ID 5 frame 8 cropped face: too small (126x126 < 128)
-
-WARNING ⚠️ imgsz=[1024] must be multiple of max stride 14, updating to [1036]
-0: 1036x1036 1 0, 2580.2ms
-Speed: 10.3ms preprocess, 2580.2ms inference, 1.7ms postprocess per image at shape (1, 3, 1036, 1036)
-  [!] Skipping ID 5 frame 8 SAM face: too small (121x121 < 128)
-
-
-Saving ID 5 Frames:  17%|█▋        | 9/54 [00:32<02:35,  3.46s/it][A  [!] Skipping ID 5 frame 9 cropped face: too small (126x126 < 128)
-
-WARNING ⚠️ imgsz=[1024] must be multiple of max stride 14, updating to [1036]
-0: 1036x1036 1 0, 2576.9ms
-Speed: 9.8ms preprocess, 2576.9ms inference, 1.7ms postprocess per image at shape (1, 3, 1036, 1036)
-  [!] Skipping ID 5 frame 9 SAM face: too small (121x121 < 128)
-
-
-Saving ID 5 Frames:  19%|█▊        | 10/54 [00:35<02:30,  3.43s/it][A  [!] Skipping ID 5 frame 10 cropped face: too small (126x126 < 128)
-
-WARNING ⚠️ imgsz=[1024] must be multiple of max stride 14, updating to [1036]
-0: 1036x1036 1 0, 2577.9ms
-Speed: 10.1ms preprocess, 2577.9ms inference, 1.7ms postprocess per image at shape (1, 3, 1036, 1036)
-  [!] Skipping ID 5 frame 10 SAM face: too small (121x121 < 128)
-
-
-Saving ID 5 Frames:  20%|██        | 11/54 [00:39<02:26,  3.41s/it][Ash: -c: line 0: syntax error near unexpected token `('
-sh: -c: line 0: `rm -rf  /data/huanan/code/jwx1416454/20261214/HUAWEI_CrossPairDataset-main (4)/HUAWEI_CrossPairDataset-main/kernel_meta/kernel_meta_temp_1064397099907927839'
-Exception in thread Thread-1:
-Traceback (most recent call last):
-  File "/home/ma-user/anaconda3/envs/PyTorch-2.6.0/lib/python3.11/threading.py", line 1045, in _bootstrap_inner
-    self.run()
-  File "/usr/local/Ascend/ascend-toolkit/latest/python/site-packages/tbe/common/repository_manager/utils/multiprocess_util.py", line 91, in run
-    key, func, args, kwargs = self.task_q.get(timeout=TIMEOUT)
-                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<string>", line 2, in get
-  File "/home/ma-user/anaconda3/envs/PyTorch-2.6.0/lib/python3.11/multiprocessing/managers.py", line 822, in _callmethod
-    kind, result = conn.recv()
-                   ^^^^^^^^^^^
-  File "/home/ma-user/anaconda3/envs/PyTorch-2.6.0/lib/python3.11/multiprocessing/connection.py", line 250, in recv
-    buf = self._recv_bytes()
-          ^^^^^^^^^^^^^^^^^^
-  File "/home/ma-user/anaconda3/envs/PyTorch-2.6.0/lib/python3.11/multiprocessing/connection.py", line 430, in _recv_bytes
-    buf = self._recv(4)
-          ^^^^^^^^^^^^^
-  File "/home/ma-user/anaconda3/envs/PyTorch-2.6.0/lib/python3.11/multiprocessing/connection.py", line 399, in _recv
-    raise EOFError
-EOFError
-/home/ma-user/anaconda3/envs/PyTorch-2.6.0/lib/python3.11/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 30 leaked semaphore objects to clean up at shutdown
-  warnings.warn('resource_tracker: There appear to be %d '
+[OBS upload] shot_detection: part_0000_9f193a49-f3e9-47f7-92c5-4c5efb255651_a3c875451b29; uploaded=20
+[OBS upload] shot_detection: part_0000_8abbf085-f917-4162-ae9a-dc8d50c58eb0_55b38643407c; uploaded=23
+[OBS upload] shot_detection: part_0000_5f46ac22-87b2-4bca-9a17-5e5f9abd2c38_23f6dd3b550b; uploaded=23
+[OBS upload] shot_detection: part_0000_9281437e-a7e9-425b-acda-d73811d6af5e_41a20791efed; uploaded=20
+[OBS upload] shot_detection: part_0000_802a8817-d105-4c17-aea8-0b999ccb85fb_85d110ec052c; uploaded=23
+[OBS upload] shot_detection: part_0000_e038ecb1-6084-4800-a8da-0b96b118ab54_a818d4dfc3bc; uploaded=17
+[OBS] Stage 1/6 completed: shot_detection; exit=0; log=/cache/crosspair/single-node-tests/910b-smoke15s001/node-00000-of-00001/attempts/4dcf1c5c35104957918e9921ee11371a/01_shot_detection.log
+[OBS upload] Stage checkpoint shot_detection: completed; new/changed files=17
+[OBS] Stage 2/6 starting: one_shot_process
+[OBS] Starting local stage; launcher output: /cache/crosspair/single-node-tests/910b-smoke15s001/node-00000-of-00001/attempts/4dcf1c5c35104957918e9921ee11371a/02_one_shot_process.log
+[OBS upload] one_shot_process: part_0000_9f193a49-f3e9-47f7-92c5-4c5efb255651_a3c875451b29_shot_0000; uploaded=1
+[OBS upload] one_shot_process: part_0000_9f193a49-f3e9-47f7-92c5-4c5efb255651_a3c875451b29_shot_0005; uploaded=1
+[OBS upload] one_shot_process: part_0000_9f193a49-f3e9-47f7-92c5-4c5efb255651_a3c875451b29; uploaded=1
+[OBS upload] one_shot_process: part_0000_8abbf085-f917-4162-ae9a-dc8d50c58eb0_55b38643407c_shot_0003; uploaded=224
+[OBS upload] one_shot_process: part_0000_8abbf085-f917-4162-ae9a-dc8d50c58eb0_55b38643407c; uploaded=1
+[OBS upload] one_shot_process: part_0000_e038ecb1-6084-4800-a8da-0b96b118ab54_a818d4dfc3bc_shot_0002; uploaded=1890
+[OBS upload] one_shot_process: part_0000_e038ecb1-6084-4800-a8da-0b96b118ab54_a818d4dfc3bc; uploaded=1
+[OBS upload] one_shot_process: part_0000_802a8817-d105-4c17-aea8-0b999ccb85fb_85d110ec052c_shot_0001; uploaded=3416
+[OBS upload] one_shot_process: part_0000_802a8817-d105-4c17-aea8-0b999ccb85fb_85d110ec052c_shot_0002; uploaded=670
+[OBS upload] one_shot_process: part_0000_802a8817-d105-4c17-aea8-0b999ccb85fb_85d110ec052c; uploaded=1
+[OBS] Stage 2/6 failed: one_shot_process; exit=1; log=/cache/crosspair/single-node-tests/910b-smoke15s001/node-00000-of-00001/attempts/4dcf1c5c35104957918e9921ee11371a/02_one_shot_process.log
+[OBS upload] Stage checkpoint one_shot_process: failed; new/changed files=3868
+[OBS upload] Stage checkpoint final: failed; new/changed files=1
+INFO:root:List OBS time cost: 0.07 seconds.
+INFO:root:Copy parallel total time cost: 0.33 seconds.
+[OBS] Node 0/1 exit=1; local diagnostics=/cache/crosspair/single-node-tests/910b-smoke15s001/node-00000-of-00001/attempts/4dcf1c5c35104957918e9921ee11371a; OBS=s3://bucket-8713-huanan/code/jwx1416454//20261213/crosspair-results/run001/single-node-tests/910b-smoke15s001/node-00000-of-00001
+[ma-user@notebook-3631d04a-cf2f-4e58-962a-7808fda6fbed HUAWEI_CrossPairDataset-main]$ bash run_modelarts_job.sh --single-node-test
+INFO:root:Using MoXing-v2.3.7-eadf950b
+INFO:root:Using OBS-Python-SDK-3.25.3
+INFO:root:Using OBS-C-SDK-2.23.1
+[OBS] Sample limit: first 8 manifest videos (max=8); first 15s per video
+INFO:root:Listing OBS: 1000
+[OBS] ERROR: Local workspace is nonempty; use a fresh container at the same work-dir for resume
+INFO:root:List OBS time cost: 0.02 seconds.
+INFO:root:Copy parallel total time cost: 0.30 seconds.
+[OBS] Node 0/1 exit=1; local diagnostics=/cache/crosspair/single-node-tests/910b-smoke15s001/node-00000-of-00001/attempts/777346a9404142ef8d80a60349f9b5db; OBS=s3://bucket-8713-huanan/code/jwx1416454//20261213/crosspair-results/run001/single-node-tests/910b-smoke15s001/node-00000-of-00001
+[ma-user@notebook-3631d04a-cf2f-4e58-962a-7808fda6fbed HUAWEI_CrossPairDataset-main]$ ^C
+[ma-user@notebook-3631d04a-cf2f-4e58-962a-7808fda6fbed HUAWEI_CrossPairDataset-main]$ 
