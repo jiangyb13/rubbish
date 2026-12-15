@@ -1,71 +1,344 @@
-[GCC 10.3.1]
-Looking in indexes: http://repo.myhuaweicloud.com/repository/pypi/simple/
-Collecting ftfy
-  Downloading http://repo.myhuaweicloud.com/repository/pypi/packages/ab/6e/81d47999aebc1b155f81eca4477a616a70f238a2549848c38983f3c22a82/ftfy-6.3.1-py3-none-any.whl (44 kB)
-     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 44.8/44.8 kB 7.0 MB/s eta 0:00:00
-Requirement already satisfied: wcwidth in /home/ma-user/anaconda3/envs/PyTorch-2.6.0/lib/python3.11/site-packages (from ftfy) (0.2.13)
-Installing collected packages: ftfy
-Successfully installed ftfy-6.3.1
-WARNING: There was an error checking the latest version of pip.
-[ModelArts 配置] 已接收平台参数 --train_url；管线结果仍使用 Bash 中的 TRAIN_URL，本参数不覆盖它。
-INFO:root:Using MoXing-v2.3.7-eadf950b
-INFO:root:Using OBS-Python-SDK-3.25.3
-INFO:root:Using OBS-C-SDK-2.23.1
-[input] Directory: s3://bucket-8713-huanan/data/high_quality_videos/tv; discovered=29 videos; manifest=/cache/crosspair-video/node-00000-of-00003/attempts/24cd70c9f51649d3b37e00060b0e0756/input.obs.jsonl
-[OBS] Node 0/3: 10/29 videos
-[models] TRANSNETV2_CHECKPOINT: s3://bucket-8713-huanan/code/jwx1416454/pretrained_models/TransNetV2/transnetv2-pytorch-weights.pt -> /cache/crosspair-video/node-00000-of-00003/models/TransNetV2/transnetv2-pytorch-weights.pt
-[models] OCR_DET_MODEL_DIR: s3://bucket-8713-huanan/code/jwx1416454/pretrained_models/PaddleOCR/PP-OCRv5_server_det -> /cache/crosspair-video/node-00000-of-00003/models/PaddleOCR/PP-OCRv5_server_det_infer
-INFO:root:Multiprocessing connection patch for bpo-17560 not applied, not an applicable Python version: 3.11.10 (main, Oct  3 2024, 07:21:51) [GCC 11.2.0]
-INFO:root:List OBS time cost: 0.06 seconds.
-INFO:root:Copy parallel total time cost: 0.42 seconds.
-[models] OCR_REC_MODEL_DIR: s3://bucket-8713-huanan/code/jwx1416454/pretrained_models/PaddleOCR/PP-OCRv5_server_rec -> /cache/crosspair-video/node-00000-of-00003/models/PaddleOCR/PP-OCRv5_server_rec_infer
-INFO:root:Multiprocessing connection patch for bpo-17560 not applied, not an applicable Python version: 3.11.10 (main, Oct  3 2024, 07:21:51) [GCC 11.2.0]
-INFO:root:List OBS time cost: 0.06 seconds.
-INFO:root:Copy parallel total time cost: 0.40 seconds.
-[models] SAM3_CHECKPOINT: s3://bucket-8713-huanan/code/jwx1416454/pretrained_models/sam3/sam3.pt -> /cache/crosspair-video/node-00000-of-00003/models/sam3/sam3.pt
-[models] DINO_MODEL: s3://bucket-8713-huanan/code/jwx1416454/pretrained_models/dinov3-vitl16-pretrain-lvd1689m -> /cache/crosspair-video/node-00000-of-00003/models/dinov3-vitl16-pretrain-lvd1689m
-INFO:root:Multiprocessing connection patch for bpo-17560 not applied, not an applicable Python version: 3.11.10 (main, Oct  3 2024, 07:21:51) [GCC 11.2.0]
-INFO:root:List OBS time cost: 0.12 seconds.
-INFO:root:Copy parallel total time cost: 4.77 seconds.
-[models] YOLO11_POSE_CHECKPOINT: s3://bucket-8713-huanan/code/jwx1416454/pretrained_models/yolo/yolo11n-pose.pt -> /cache/crosspair-video/node-00000-of-00003/models/yolo/yolo11n-pose.pt
-[models] INSIGHTFACE_ROOT: s3://bucket-8713-huanan/code/jwx1416454/pretrained_models/insightface -> /cache/crosspair-video/node-00000-of-00003/models/insightface
-INFO:root:Multiprocessing connection patch for bpo-17560 not applied, not an applicable Python version: 3.11.10 (main, Oct  3 2024, 07:21:51) [GCC 11.2.0]
-INFO:root:List OBS time cost: 0.13 seconds.
-INFO:root:Copy parallel total time cost: 0.75 seconds.
-[models] DECA_MODEL_PATH: s3://bucket-8713-huanan/code/jwx1416454/pretrained_models/deca_model.tar -> /cache/crosspair-video/node-00000-of-00003/models/deca_model.tar
-[models] CLIB_CHECKPOINT: s3://bucket-8713-huanan/code/jwx1416454/pretrained_models/CLIB-FIQA/CLIB-FIQA_R50.pth -> /cache/crosspair-video/node-00000-of-00003/models/CLIB-FIQA/CLIB-FIQA_R50.pth
-[models] CLIB_MODEL_ROOT: /home/ma-user/modelarts/user-job-dir/HUAWEI_CrossPairDataset-main/dependencies/CLIB-FIQA -> /cache/crosspair-video/node-00000-of-00003/models/dependencies/CLIB-FIQA
-[models] OFIQ_ROOT: s3://bucket-8713-huanan/code/jwx1416454/pretrained_models/OFIQ_Pytorch/OFIQ_Pytorch -> /cache/crosspair-video/node-00000-of-00003/models/OFIQ_Pytorch
-INFO:root:Multiprocessing connection patch for bpo-17560 not applied, not an applicable Python version: 3.11.10 (main, Oct  3 2024, 07:21:51) [GCC 11.2.0]
-INFO:root:List OBS time cost: 0.26 seconds.
-INFO:root:Copy parallel total time cost: 0.87 seconds.
-[OBS] Stage 1/6 starting: shot_detection
-[OBS] Starting local stage; launcher output: /cache/crosspair-video/node-00000-of-00003/attempts/24cd70c9f51649d3b37e00060b0e0756/01_shot_detection.log
-[OBS] Stage 1/6 failed: shot_detection; exit=2; log=/cache/crosspair-video/node-00000-of-00003/attempts/24cd70c9f51649d3b37e00060b0e0756/01_shot_detection.log
-[OBS upload] Stage checkpoint shot_detection: failed; new/changed files=0
-[OBS] Stage timing: shot_detection; processing=8.918s; upload=0.021s
-[OBS upload] Stage checkpoint final: failed; new/changed files=0
-INFO:root:List OBS time cost: 0.08 seconds.
-INFO:root:Copy parallel total time cost: 0.14 seconds.
-[OBS] Node 0/3 exit=2; local diagnostics=/cache/crosspair-video/node-00000-of-00003/attempts/24cd70c9f51649d3b37e00060b0e0756; OBS=s3://bucket-8713-huanan/code/jwx1416454/20261214_video/crosspair_results_2/video-run001/node-00000-of-00003
-The diag job starts. Please wait. Job id: [20261214210343804232_5d92a72e-1abd-47ce-aa1e-f3e8bcebd5ac], run log file is [ascend_faultdiag_3344.log].
-+------------------------------------------------------------------------------------------------------------------------------------------------------------+
-|                                                                Ascend-fd Fault-Diag Report                                                                 |
-+--------------+------------+--------------------------------------------------------------------------------------------------------------------------------+
-|   版本信息   |    类型    | 版本                                                                                                                           |
-+--------------+------------+--------------------------------------------------------------------------------------------------------------------------------+
-|              | Fault-Diag | 26.1.0.post20260721154651                                                                                                      |
-+--------------+------------+--------------------------------------------------------------------------------------------------------------------------------+
-| 根因节点分析 |    类型    | 描述                                                                                                                           |
-+--------------+------------+--------------------------------------------------------------------------------------------------------------------------------+
-|              |    说明    | 未诊断出根因节点，故障事件分析将尝试检测全部设备                                                                               |
-+--------------+------------+--------------------------------------------------------------------------------------------------------------------------------+
-|              |  根因节点  | ['Unknown Device']                                                                                                             |
-|              |  现象描述  | Plog未查找到有效的日志信息，无法定位根因节点。请保证Plog文件中包含集群Rank信息、Error日志等有效内容。                          |
-+--------------+------------+--------------------------------------------------------------------------------------------------------------------------------+
-| 故障事件分析 |    类型    | 描述                                                                                                                           |
-+--------------+------------+--------------------------------------------------------------------------------------------------------------------------------+
-| 疑似根因故障 |   状态码   | NORMAL_OR_UNSUPPORTED                                                                                                          |
-|              |  结果描述  | 故障事件分析模块无结果，可能为正常训练或推理作业，无故障发生。如果训练或推理任务异常中断，存在问题无法解决，请联系工程师处理。 |
-+--------------+------------+--------------------------------------------------------------------------------------------------------------------------------+
-The diag job is complete.
+#!/usr/bin/env bash
+# 视频文件夹入口：直接扫描 MKV/MP4 等视频，无需 ZIP 或 meta.jsonl。
+# ModelArts 每个节点执行一次；单机 910B 也使用此入口。
+# 只修改下面配置区，不需要 source .env，也不需要在启动命令后追加参数。
+set -Eeuo pipefail
+
+# ==================== 配置区：路径、阶段与资源 ====================
+TASK_NAME="all"                      # 全流程；shot_and_one_shot 只跑前两阶段，也支持单阶段名称
+DATA_URL="s3://bucket-8713-huanan/data/high_quality_videos/movie/"   # 必填：视频文件夹；也可为 obs://... 或 /mnt/videos
+INPUT_FORMAT="directory"            # 视频目录模式；ZIP + meta 输入请使用 run_modelarts_job.sh
+INPUT_JSONL_URL=""                   # 保持为空：自动扫描目录生成内部清单
+INPUT_RECURSIVE=true                 # directory：是否扫描子目录；DATA_URL 可为 S3/OBS 或本地文件夹
+VIDEO_EXTENSIONS=".mkv,.mp4,.mov,.avi,.webm,.m4v,.ts,.mts,.m2ts" # directory：忽略大小写，可改成只处理 .mkv
+MODEL_URL="s3://bucket-8713-huanan/code/jwx1416454/pretrained_models" # 下方模型 URL 的默认前缀
+TRAIN_URL="s3://bucket-8713-huanan/code/jwx1416454/20261214_video/crosspair_results_1/video-run001" # 视频任务独立结果路径
+WORK_DIR="/cache/crosspair-video"           # 每节点可写缓存；后续阶段保持路径不变
+PYTHON_BIN="python"                 # 已安装 torch_npu / MoXing 等依赖的 Python
+RUNTIME="npu"                       # npu / gpu
+DEVICES="auto"                      # 自动沿用平台可见卡；也可填 "0,1,2,3"
+WORKERS_PER_DEVICE=1
+COPY_THREADS=8
+UPLOAD_AFTER_STAGE=true              # 每个阶段结束后上传增量结果，成功后才进入下一阶段
+UPLOAD_COMPLETED_UNITS=true          # 阶段内：视频完成上传；one-shot 每个 shot 完成即加入上传队列
+UPLOAD_POLL_SECONDS=2                # 检查完成通知的间隔；实际上传耗时取决于网络与队列
+UPLOAD_RETRIES=3                     # 单个文件上传失败的最大尝试次数
+RESUME=false                        # 新容器中恢复已上传结果、运行后续阶段时改为 true
+DRY_RUN=false                       # true：只预览参数，不访问 OBS/S3 或加载模型
+
+# 单机 910B 小样本测试：改为 true，或启动时加 --single-node-test。
+# 按相对路径排序取前 N 个视频，每个仅处理前 TEST_CLIP_SECONDS 秒；8 段可分配到 8 张可见卡。
+# 测试路径独立于正式路径；重复测试请修改 RUN_ID，保留已有结果。
+SINGLE_NODE_TEST=false
+TEST_MAX_VIDEOS=8
+TEST_CLIP_SECONDS=15                # 仅单机测试生效；0 保留完整时长。正式运行始终不截短。
+TEST_MIN_PAIRS=1                    # all 模式测试验收：至少生成该数量的有效 pair，并核验 S3 回读；0 仅检查阶段执行
+TEST_SAMPLE_FPS=10                  # 恢复原 15 秒测试的 10 FPS 人像采样密度
+TEST_MAX_PROCESSING_SECONDS=0       # 关闭处理耗时限制；仍检查完整流程与有效 pair
+TEST_RUN_ID="910b-video15s001"        # 视频目录测试批次；独立重跑时使用新的批次名
+TEST_WORK_DIR="${WORK_DIR%/}/single-node-tests/${TEST_RUN_ID}"
+TEST_TRAIN_URL="${TRAIN_URL%/}/single-node-tests/${TEST_RUN_ID}"
+
+# 模型权重项都是完整 S3/OBS 地址；可直接替换为 s3://实际桶/任意目录/权重。CLIB 源码默认随包提供。
+# 文件用 mox.file.copy，目录用 copy_parallel；每节点先准备模型，再下载视频，load 使用本地路径。
+# 仅下载所选阶段启用的模型；连续模式一次准备所有所需模型，各 worker 共用本地副本。
+TRANSNETV2_URL="${MODEL_URL}/TransNetV2/transnetv2-pytorch-weights.pt" # 文件
+ICON_MODEL_URL="${MODEL_URL}/Qwen3.5-9B-modelscope"                    # 完整模型目录（含配置/分词器）
+OCR_DET_MODEL_URL="${MODEL_URL}/PaddleOCR/PP-OCRv5_server_det"   # 目录
+OCR_REC_MODEL_URL="${MODEL_URL}/PaddleOCR/PP-OCRv5_server_rec"   # 目录
+SAM3_URL="${MODEL_URL}/sam3/sam3.pt"                                 # 文件
+DINO_URL="${MODEL_URL}/dinov3-vitl16-pretrain-lvd1689m"               # 完整模型目录
+YOLO_POSE_URL="${MODEL_URL}/yolo/yolo11n-pose.pt"                     # 文件
+INSIGHTFACE_URL="${MODEL_URL}/insightface"                           # 根目录，包含 models/buffalo_l/*.onnx
+DECA_URL="${MODEL_URL}/deca_model.tar"                              # 权重文件，不解压
+CLIB_CHECKPOINT_URL="${MODEL_URL}/CLIB-FIQA/CLIB-FIQA_R50.pth"       # 文件
+# 留空使用代码包内 dependencies/CLIB-FIQA（模型实现、分词器、词表）；有定制源码时才填 S3 目录。
+CLIB_SOURCE_URL=""
+OFIQ_URL="${MODEL_URL}/OFIQ_Pytorch/OFIQ_Pytorch"                   # 完整目录：ofiq_torch/、weights/、models/、SHA256SUMS
+
+# 单独运行 Stage 5 时可指定旧缓存；留空自动读取各视频 quality_annotations/face_overlap。
+# all 模式会自动生成每个视频的 OFIQ 和相交标注，不需要填写。
+FACE_OVERLAP_REL=""
+
+# CPU/离线设置。节点编号、节点数由平台提供，不要手填或覆盖 MA_* / VC_*。
+export OMP_NUM_THREADS=2
+export MKL_NUM_THREADS=2
+export HF_HUB_OFFLINE=1
+export TRANSFORMERS_OFFLINE=1
+export TOKENIZERS_PARALLELISM=false
+export YOLO_AUTOINSTALL=false
+
+# ==================== Stage 1：切镜与四个算子 ====================
+# 默认：初次切分 → 去黑边 → 切镜复检；可选台标/OCR 在复检前执行。
+export ENABLE_BORDER_OPERATOR=True
+export ENABLE_ICON_OPERATOR=False     # 暂不启用 Qwen 台标检测/裁剪，也不下载 Qwen 模型
+export ENABLE_OCR_OPERATOR=True      # 暂不启用字幕检测/裁剪，也不下载 OCR 模型
+export ENABLE_SHOT_CUT_OPERATOR=True
+export SHOT_CUT_ACTION=reject
+export SHOT_CUT_THRESHOLD=0.7
+export SHOT_CUT_MIN_GAP_SEC=0.25
+export ICON_BACKEND=transformers       # 当前 NPU 入口使用 Transformers
+export ICON_SEED=3407
+export ICON_SINGLE_RATIO=0.25
+export ICON_MULTI_RATIO=0.15
+export OPERATOR_WORKERS=4
+export OPERATOR_CRF=18
+export OPERATOR_PRESET=veryfast
+ICON_PYTHON=""                       # 留空：使用 PYTHON_BIN
+# PaddleOCR 使用独立子进程；NPU 作业默认走 CPU，需要 CPU PaddlePaddle + PaddleOCR 3.x。
+OCR_PYTHON=""                        # 可填单独安装 PaddleOCR 的 Python；留空使用 PYTHON_BIN
+export OCR_DEVICE=cpu
+export OCR_FPS=8                     # 每秒抽帧数
+export OCR_BATCH_SIZE=64
+export OCR_DET_LIMIT_SIDE_LEN=640
+export OCR_DET_LIMIT_TYPE=max
+export OCR_MIN_SCORE=0.6             # 文字识别置信度
+export OCR_MIN_FRAME_COUNT=2         # 同一文字区域至少在两帧出现
+export OCR_MAX_CROP_RATIO=0.8         # 单边最多裁掉对应宽/高的比例，沿用原算子
+export OCR_PAD_PX=15
+export OCR_PAD_RATIO=0.4
+export OCR_MAX_PAD_PX=40
+export OCR_CLUSTER_GAP=8
+export OCR_CLUSTER_MAX_AREA_RATIO=0.5
+SHOT_ARGS=(
+    --transnet_decode_threads 1       # 每个视频的 CPU 解码线程；不影响每卡一个 worker
+    --scene_threshold 0.5
+    --enable_trim True --trim_mode frames
+    --trim_head_frames 6 --trim_tail_frames 12
+    --trim_head_sec 1 --trim_tail_sec 1
+    --min_shot_duration_sec 2.0
+    --cut_workers 1
+)
+
+# ==================== Stage 2：one-shot 人像处理 ====================
+# 不设置 max_shot_duration_sec，保留长 shot；如需其他高级参数，可直接加在数组中。
+ONE_SHOT_ARGS=(
+    --sample_fps 10
+    --face_detector_backend insightface --insightface_model_name buffalo_l
+    --sam_face True --cropped_face True --sam_imgsz 1008 --sam_conf 0.75
+    --save_videos False --save_mask_npy False --compact_tracking_cache False
+    --min_free_output_gib 128
+    --min_duration_sec 3.0 --min_area_ratio 0.1
+    --min_face_crop_size 128 --max_bbox_aspect_ratio 5.0
+    --max_size_change_ratio 0.5
+    --enable_sharpness_pair_selection True --min_sharpness_ratio 0.5
+)
+
+# ==================== Stage 3：身份匹配 ====================
+IDENTITY_ARGS=(
+    --min_face_sharpness 10.0 --min_face_ratio 0.005
+    --min_valid_frames_per_id 2 --min_feature_count 1
+    --face_top_k_frontal_frames 5 --face_match_threshold 0.65
+    --face_angle_front_abs_yaw_max 20 --face_angle_side_abs_yaw_min 30
+)
+
+# ==================== Stage 4：索引与 CLIB 质量 ====================
+INDEX_ARGS=(
+    --enable_emotion False --enable_emotion_vlm False --enable_body_pose False
+    --enable_clib_quality_check True --clib_batch_size 64
+    --clib_front_threshold 0.5 --clib_side_threshold 0.4
+    --clib_front_max_abs_yaw 20
+    --enable_mask_hole_quality_check True
+    --enable_face_boundary_quality_check False
+    --enable_face_bbox_boundary_quality_check False
+    --enable_face_mask_coverage_quality_check False
+)
+
+# ==================== Stage 5：仅多角度 pair ====================
+OFIQ_MAX_OCCLUSION_RATIO=0.1
+# Stage 4 完成后自动补充 OFIQ 与相交检测；OFIQ auto 使用当前 NPU/GPU，ONNX 检测走 CPU。
+REFERENCE_QUALITY_ARGS=(
+    --ofiq_device auto
+    --ofiq_max_occlusion_ratio "$OFIQ_MAX_OCCLUSION_RATIO"
+    --det_size 640 --det_thresh 0.5
+)
+# CLIB 通过标记来自 Stage 4；要改变 0.5/0.4 阈值，应先更新 Stage 4 标注。
+PAIR_ARGS=(
+    --angle_only True --face_only True
+    --angle_include_vertical False --angle_ref_count 5
+    --balance_angle_reuse True --require_clib_quality True
+    --ofiq_max_occlusion_ratio "$OFIQ_MAX_OCCLUSION_RATIO"
+    --ref_image_type face_orig --ref_fallback_image_type face_white
+    --seed 42
+)
+
+# 单阶段的额外 Python 参数；连续模式请分别修改 SHOT_ARGS / ONE_SHOT_ARGS，避免参数混用。
+EXTRA_STAGE_ARGS=()
+# ==================== 配置区结束；以下为启动逻辑 ====================
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+die() { echo "[ModelArts 配置] $*" >&2; exit 2; }
+while (( $# )); do
+case "$1" in
+    --dry-run) DRY_RUN=true ;;
+    --single-node-test) SINGLE_NODE_TEST=true ;;
+    --train_url|--train-url|--train_url=*|--train-url=*)
+        # ModelArts 的输出通道可自动追加本地 train_url；业务输出仍由顶部 TRAIN_URL 决定。
+        platform_output_flag=${1%%=*}
+        if [[ $1 == *=* ]]; then
+            platform_output_value=${1#*=}
+        else
+            (( $# >= 2 )) || die "$platform_output_flag 缺少参数值"
+            platform_output_value=$2
+            shift
+        fi
+        [[ -n $platform_output_value && $platform_output_value != --* ]] || die "$platform_output_flag 缺少参数值"
+        printf '[ModelArts 配置] 已接收平台参数 %s；管线结果仍使用 Bash 中的 TRAIN_URL，本参数不覆盖它。\n' "$platform_output_flag" >&2
+        ;;
+    -h|--help)
+        echo '修改 run_modelarts_video.sh 顶部配置后，直接 bash run_modelarts_video.sh。'
+        echo '打包后在每个 ModelArts 节点运行 bash ${MA_JOB_DIR}/crosspair-code/bootstrap.sh --video。'
+        echo '可选 --dry-run 只预览配置；正常运行无需命令行参数。'
+        echo '单机 910B 小样本：--single-node-test，可与 --dry-run 一起使用。'
+        echo '兼容平台自动追加的 --train_url；结果地址仍以 Bash 内 TRAIN_URL 为准。'
+        echo '默认 all：切镜 → one-shot → 身份匹配 → 质量索引 → OFIQ/相交检测 → 多角度 pair。'
+        exit 0 ;;
+    *) die '请修改 Bash 顶部配置，不要传入业务参数。可选 --single-node-test / --dry-run / --help。' ;;
+esac
+shift
+done
+for name in RESUME DRY_RUN SINGLE_NODE_TEST INPUT_RECURSIVE; do
+    [[ ${!name} == true || ${!name} == false ]] || die "$name 只能是 true 或 false"
+done
+MAX_VIDEOS=0
+CLIP_SECONDS=0
+MIN_PAIRS=0
+PROCESSING_BUDGET=0
+if [[ $SINGLE_NODE_TEST == true ]]; then
+    [[ $TEST_MAX_VIDEOS =~ ^[1-9][0-9]*$ ]] || die 'TEST_MAX_VIDEOS 必须为正整数'
+    [[ $TEST_SAMPLE_FPS =~ ^[1-9][0-9]*$ ]] || die 'TEST_SAMPLE_FPS 必须为正整数'
+    [[ $TEST_RUN_ID =~ ^[a-zA-Z0-9][a-zA-Z0-9_-]*$ ]] || die 'TEST_RUN_ID 只能含字母、数字、下划线和连字符'
+    MAX_VIDEOS=$TEST_MAX_VIDEOS
+    CLIP_SECONDS=$TEST_CLIP_SECONDS
+    if [[ $TASK_NAME == all ]]; then
+        MIN_PAIRS=$TEST_MIN_PAIRS
+        [[ $TEST_MIN_PAIRS == 0 ]] || PROCESSING_BUDGET=$TEST_MAX_PROCESSING_SECONDS
+    fi
+    for (( sample_arg=0; sample_arg<${#ONE_SHOT_ARGS[@]}; sample_arg++ )); do
+        if [[ ${ONE_SHOT_ARGS[sample_arg]} == --sample_fps ]]; then
+            ONE_SHOT_ARGS[sample_arg+1]=$TEST_SAMPLE_FPS
+        fi
+    done
+    WORK_DIR=$TEST_WORK_DIR
+    TRAIN_URL=$TEST_TRAIN_URL
+fi
+if [[ $DRY_RUN == false ]]; then
+    for name in DATA_URL TRAIN_URL; do
+        [[ -n ${!name} && ${!name} != *YOUR_BUCKET* ]] || die "请先在 run_modelarts_video.sh 填写 $name 的实际路径"
+    done
+fi
+command -v "$PYTHON_BIN" >/dev/null || die "找不到 Python：$PYTHON_BIN"
+NODE_WORK_DIR=$("$PYTHON_BIN" - "$ROOT" "$WORK_DIR" "$SINGLE_NODE_TEST" <<'PY'
+import os, sys
+from pathlib import Path
+sys.path.insert(0, sys.argv[1])
+from scripts import modelarts_obs
+expected = (Path(sys.argv[1]) / 'scripts/modelarts_obs.py').resolve()
+loaded = Path(modelarts_obs.__file__).resolve()
+if loaded != expected:
+    raise SystemExit(f'导入了其他 scripts 包：{loaded}；预期 {expected}。请同步完整代码，包含 scripts/__init__.py。')
+if not callable(getattr(modelarts_obs, 'topology', None)):
+    raise SystemExit(
+        f'导入检查失败：{loaded} 未提供可调用的 topology。\n'
+        f'Python: {sys.executable}\n'
+        f'__cached__: {getattr(modelarts_obs, "__cached__", None)}\n'
+        '仅凭此检查不能断定代码版本不一致。请核对实际文件、函数是否定义在模块顶层，以及字节码缓存；排查命令见 docs/MODELARTS.md。')
+rank, count = modelarts_obs.topology(os.environ)
+if sys.argv[3] == 'true' and count != 1:
+    raise SystemExit('单机测试要求 node_count=1；当前环境标记为多节点，请检查 MA_NUM_HOSTS / VC_WORKER_NUM。')
+print(Path(sys.argv[2]).expanduser().resolve() / f'node-{rank:05d}-of-{count:05d}')
+PY
+)
+asset() {
+    [[ -n $1 && $1 != /* && $1 != *://* && /$1/ != */../* ]] || die "模型/缓存参数必须为安全的相对路径：$1"
+    printf '%s/%s' "$2" "$1"
+}
+export ICON_PYTHON_BIN="${ICON_PYTHON:-$PYTHON_BIN}"
+export OCR_PYTHON_BIN="${OCR_PYTHON:-$PYTHON_BIN}"
+unset ICON_DEVICE FACE_OVERLAP_DIR
+if [[ -n $FACE_OVERLAP_REL ]]; then
+    FACE_OVERLAP_DIR="$(asset "$FACE_OVERLAP_REL" "$NODE_WORK_DIR/workspace")"
+    export FACE_OVERLAP_DIR
+fi
+case "$TASK_NAME" in
+    all|shot_and_one_shot)
+        (( ${#EXTRA_STAGE_ARGS[@]} == 0 )) || die '连续模式请把参数分别写入 SHOT_ARGS / ONE_SHOT_ARGS 等各阶段数组，EXTRA_STAGE_ARGS 保持为空'
+        [[ $TASK_NAME != all || -z $FACE_OVERLAP_REL ]] || die 'all 模式自动生成逐视频相交缓存，请清空 FACE_OVERLAP_REL'
+        STAGE_ARGS=("${SHOT_ARGS[@]}") ;;
+    shot_detection) STAGE_ARGS=("${SHOT_ARGS[@]}") ;;
+    one_shot_process) STAGE_ARGS=("${ONE_SHOT_ARGS[@]}") ;;
+    identity_matching) STAGE_ARGS=("${IDENTITY_ARGS[@]}") ;;
+    index_add) STAGE_ARGS=("${INDEX_ARGS[@]}") ;;
+    generate_training_pairs)
+        STAGE_ARGS=("${PAIR_ARGS[@]}") ;;
+    *) die "不支持的 TASK_NAME：$TASK_NAME" ;;
+esac
+export PYTHON_BIN
+COMMAND=("$PYTHON_BIN" "$ROOT/scripts/modelarts_obs.py"
+    --task "$TASK_NAME" --runtime "$RUNTIME" --input-format "$INPUT_FORMAT"
+    --video-extensions "$VIDEO_EXTENSIONS"
+    --data-url "$DATA_URL" --model-url "" --train-url "$TRAIN_URL"
+    --work-dir "$WORK_DIR" --devices "$DEVICES"
+    --max-videos "$MAX_VIDEOS"
+    --test-clip-seconds "$CLIP_SECONDS"
+    --test-min-pairs "$MIN_PAIRS"
+    --test-max-processing-seconds "$PROCESSING_BUDGET"
+    --workers-per-device "$WORKERS_PER_DEVICE" --copy-threads "$COPY_THREADS"
+    --upload-poll-seconds "$UPLOAD_POLL_SECONDS" --upload-retries "$UPLOAD_RETRIES"
+    --python "$PYTHON_BIN")
+case "$UPLOAD_AFTER_STAGE" in
+    true) COMMAND+=(--upload-after-stage) ;; false) COMMAND+=(--no-upload-after-stage) ;;
+    *) die 'UPLOAD_AFTER_STAGE 必须为 true 或 false' ;;
+esac
+case "$UPLOAD_COMPLETED_UNITS" in
+    true) COMMAND+=(--upload-completed-units) ;; false) COMMAND+=(--no-upload-completed-units) ;;
+    *) die 'UPLOAD_COMPLETED_UNITS 必须为 true 或 false' ;;
+esac
+COMMAND+=(
+    --model-asset "TRANSNETV2_CHECKPOINT=$TRANSNETV2_URL"
+    --model-asset "ICON_MODEL_PATH=$ICON_MODEL_URL"
+    --model-asset "OCR_DET_MODEL_DIR=$OCR_DET_MODEL_URL"
+    --model-asset "OCR_REC_MODEL_DIR=$OCR_REC_MODEL_URL"
+    --model-asset "SAM3_CHECKPOINT=$SAM3_URL"
+    --model-asset "DINO_MODEL=$DINO_URL"
+    --model-asset "YOLO11_POSE_CHECKPOINT=$YOLO_POSE_URL"
+    --model-asset "INSIGHTFACE_ROOT=$INSIGHTFACE_URL"
+    --model-asset "DECA_MODEL_PATH=$DECA_URL"
+    --model-asset "CLIB_CHECKPOINT=$CLIB_CHECKPOINT_URL"
+    --model-asset "OFIQ_ROOT=$OFIQ_URL"
+)
+[[ -z $CLIB_SOURCE_URL ]] || COMMAND+=(--model-asset "CLIB_MODEL_ROOT=$CLIB_SOURCE_URL")
+# 显式传空值，避免环境里旧 INPUT_JSONL_URL 干扰目录扫描。
+if [[ $INPUT_FORMAT == directory ]]; then
+    [[ -z $INPUT_JSONL_URL ]] || die 'directory 模式请清空 INPUT_JSONL_URL，不需要 meta.jsonl'
+    COMMAND+=(--input-jsonl-url "")
+else
+    COMMAND+=(--input-jsonl-url "${INPUT_JSONL_URL:-${DATA_URL%/}/meta.jsonl}")
+fi
+if [[ $INPUT_RECURSIVE == true ]]; then
+    COMMAND+=(--input-recursive)
+else
+    COMMAND+=(--no-input-recursive)
+fi
+[[ $RESUME == false ]] || COMMAND+=(--resume)
+[[ $DRY_RUN == false ]] || COMMAND+=(--dry-run)
+[[ $SINGLE_NODE_TEST == false ]] || COMMAND+=(--single-node)
+if [[ $TASK_NAME == shot_and_one_shot || $TASK_NAME == all ]]; then
+    ONE_SHOT_ARGS_JSON=$("$PYTHON_BIN" -c 'import json,sys; print(json.dumps(sys.argv[1:]))' "${ONE_SHOT_ARGS[@]}")
+    COMMAND+=(--one-shot-args-json "$ONE_SHOT_ARGS_JSON")
+fi
+if [[ $TASK_NAME == all ]]; then
+    stage_args() {
+        local stage=$1
+        shift
+        local encoded
+        encoded=$("$PYTHON_BIN" -c 'import json,sys; print(json.dumps(sys.argv[1:]))' "$@")
+        COMMAND+=(--stage-args-json "$stage=$encoded")
+    }
+    stage_args identity_matching "${IDENTITY_ARGS[@]}"
+    stage_args index_add "${INDEX_ARGS[@]}"
+    stage_args reference_quality "${REFERENCE_QUALITY_ARGS[@]}"
+    stage_args generate_training_pairs "${PAIR_ARGS[@]}"
+fi
+COMMAND+=(-- "${STAGE_ARGS[@]}" "${EXTRA_STAGE_ARGS[@]}")
+exec "${COMMAND[@]}"
