@@ -6,13 +6,13 @@ set -Eeuo pipefail
 
 # ==================== 配置区：路径、阶段与资源 ====================
 TASK_NAME="all"                      # 全流程；shot_and_one_shot 只跑前两阶段，也支持单阶段名称
-DATA_URL="s3://bucket-8713-huanan/data/high_quality_videos/movie/"   # 必填：视频文件夹；也可为 obs://... 或 /mnt/videos
+DATA_URL="s3://bucket-8713-huanan/data/high_quality_videos/tv/"   # 必填：视频文件夹；也可为 obs://... 或 /mnt/videos
 INPUT_FORMAT="directory"            # 视频目录模式；ZIP + meta 输入请使用 run_modelarts_job.sh
 INPUT_JSONL_URL=""                   # 保持为空：自动扫描目录生成内部清单
 INPUT_RECURSIVE=true                 # directory：是否扫描子目录；DATA_URL 可为 S3/OBS 或本地文件夹
 VIDEO_EXTENSIONS=".mkv,.mp4,.mov,.avi,.webm,.m4v,.ts,.mts,.m2ts" # directory：忽略大小写，可改成只处理 .mkv
 MODEL_URL="s3://bucket-8713-huanan/code/jwx1416454/pretrained_models" # 下方模型 URL 的默认前缀
-TRAIN_URL="s3://bucket-8713-huanan/code/jwx1416454/20261214_video/crosspair_results_1/video-run001" # 视频任务独立结果路径
+TRAIN_URL="s3://bucket-8713-huanan/code/jwx1416454/20261214_video/crosspair_results_2/video-run001" # 视频任务独立结果路径
 WORK_DIR="/cache/crosspair-video"           # 每节点可写缓存；后续阶段保持路径不变
 PYTHON_BIN="python"                 # 已安装 torch_npu / MoXing 等依赖的 Python
 RUNTIME="npu"                       # npu / gpu
