@@ -1,27 +1,71 @@
-Traceback (most recent call last):
-  File "/home/ma-user/modelarts/user-job-dir/HUAWEI_CrossPairDataset-main/scripts/modelarts_obs.py", line 474, in execute_locked
-    directory_input.write_manifest(args.data_url, client, manifest,
-  File "/home/ma-user/modelarts/user-job-dir/HUAWEI_CrossPairDataset-main/scripts/modelarts_directory.py", line 72, in write_manifest
-    rows = discover(root, client, suffixes, recursive)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/ma-user/modelarts/user-job-dir/HUAWEI_CrossPairDataset-main/scripts/modelarts_directory.py", line 47, in discover
-    for entry in client.list_directory(root, recursive=recursive, skip_dir=True):
-                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/ma-user/anaconda3/envs/PyTorch-2.6.0/lib/python3.11/site-packages/moxing/framework/util/runtime.py", line 319, in wrapped_func
-    return func(*args, **kwargs)  # not recording
-           ^^^^^^^^^^^^^^^^^^^^^
-  File "/home/ma-user/anaconda3/envs/PyTorch-2.6.0/lib/python3.11/site-packages/moxing/framework/file/file_io.py", line 1621, in list_directory
-    results = _list_directory_obs(bucket_name, object_key, recursive,
-              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/ma-user/anaconda3/envs/PyTorch-2.6.0/lib/python3.11/site-packages/moxing/framework/file/file_io.py", line 1644, in _list_directory_obs
-    ret = _list_directory_obs_recursively(bucket_name, object_key, remove_sep, skip_file, skip_dir)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/ma-user/anaconda3/envs/PyTorch-2.6.0/lib/python3.11/site-packages/moxing/framework/file/file_io.py", line 2052, in _list_directory_obs_recursively
-    ret, _ = _list_directory_obs_recursively_with_total_size(bucket_name,
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/ma-user/anaconda3/envs/PyTorch-2.6.0/lib/python3.11/site-packages/moxing/framework/file/file_io.py", line 2003, in _list_directory_obs_recursively_with_total_size
-    resp = _retryable_call('listObjects', bucket_name, prefix=object_key,
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/ma-user/anaconda3/envs/PyTorch-2.6.0/lib/python3.11/site-packages/moxing/framework/file/file_io.py", line 917, in _retryable_call
-    raise MoxFileNotExistsException(resp, 'file or directory or bucket not found.')
-moxing.framework.file.file_io.MoxFileNotExistsException: [Errno {'status': 404, 'reason': 'Not Found', 'errorCode': 'NoSuchBucket', 'errorMessage': 'The specified bucket does not exist', 'body': '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Error><Code>NoSuchBucket</Code><Message>The specified bucket does not exist</Message><RequestId>000001A2746E663191885BF8CB404F58</RequestId><HostId>q/8J0doM+iYjL9wluYiA1oGQ2cwZptcipl6vfhGcKwv/SRs+U8F+F3C+6DQPsrH4</HostId><BucketName>bucket-9861-guiyang</BucketName></Error>', 'requestId': '000001A2746E663191885BF8CB404F58', 'hostId': 'q/8J0doM+iYjL9wluYiA1oGQ2cwZptcipl6vfhGcKwv/SRs+U8F+F3C+6DQPsrH4', 'header': [('date', 'Mon, 14 Dec 2026 12:02:01 GMT'), ('content-type', 'application/xml'), ('content-length', '329'), ('connection', 'close'), ('x-reserved', 'amazon, aws and amazon web services are trademarks or registered trademarks of Amazon Technologies, Inc'), ('request-id', '000001A2746E663191885BF8CB404F58'), ('id-2', '36AAAQAAEAABAAAQAAEAABAAAQAAEAABAAAaI=AAAAAAAAAAAAAAAAAAAAAAAAAA')]}] file or directory or bucket not found.
+[GCC 10.3.1]
+Looking in indexes: http://repo.myhuaweicloud.com/repository/pypi/simple/
+Collecting ftfy
+  Downloading http://repo.myhuaweicloud.com/repository/pypi/packages/ab/6e/81d47999aebc1b155f81eca4477a616a70f238a2549848c38983f3c22a82/ftfy-6.3.1-py3-none-any.whl (44 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 44.8/44.8 kB 7.0 MB/s eta 0:00:00
+Requirement already satisfied: wcwidth in /home/ma-user/anaconda3/envs/PyTorch-2.6.0/lib/python3.11/site-packages (from ftfy) (0.2.13)
+Installing collected packages: ftfy
+Successfully installed ftfy-6.3.1
+WARNING: There was an error checking the latest version of pip.
+[ModelArts 配置] 已接收平台参数 --train_url；管线结果仍使用 Bash 中的 TRAIN_URL，本参数不覆盖它。
+INFO:root:Using MoXing-v2.3.7-eadf950b
+INFO:root:Using OBS-Python-SDK-3.25.3
+INFO:root:Using OBS-C-SDK-2.23.1
+[input] Directory: s3://bucket-8713-huanan/data/high_quality_videos/tv; discovered=29 videos; manifest=/cache/crosspair-video/node-00000-of-00003/attempts/24cd70c9f51649d3b37e00060b0e0756/input.obs.jsonl
+[OBS] Node 0/3: 10/29 videos
+[models] TRANSNETV2_CHECKPOINT: s3://bucket-8713-huanan/code/jwx1416454/pretrained_models/TransNetV2/transnetv2-pytorch-weights.pt -> /cache/crosspair-video/node-00000-of-00003/models/TransNetV2/transnetv2-pytorch-weights.pt
+[models] OCR_DET_MODEL_DIR: s3://bucket-8713-huanan/code/jwx1416454/pretrained_models/PaddleOCR/PP-OCRv5_server_det -> /cache/crosspair-video/node-00000-of-00003/models/PaddleOCR/PP-OCRv5_server_det_infer
+INFO:root:Multiprocessing connection patch for bpo-17560 not applied, not an applicable Python version: 3.11.10 (main, Oct  3 2024, 07:21:51) [GCC 11.2.0]
+INFO:root:List OBS time cost: 0.06 seconds.
+INFO:root:Copy parallel total time cost: 0.42 seconds.
+[models] OCR_REC_MODEL_DIR: s3://bucket-8713-huanan/code/jwx1416454/pretrained_models/PaddleOCR/PP-OCRv5_server_rec -> /cache/crosspair-video/node-00000-of-00003/models/PaddleOCR/PP-OCRv5_server_rec_infer
+INFO:root:Multiprocessing connection patch for bpo-17560 not applied, not an applicable Python version: 3.11.10 (main, Oct  3 2024, 07:21:51) [GCC 11.2.0]
+INFO:root:List OBS time cost: 0.06 seconds.
+INFO:root:Copy parallel total time cost: 0.40 seconds.
+[models] SAM3_CHECKPOINT: s3://bucket-8713-huanan/code/jwx1416454/pretrained_models/sam3/sam3.pt -> /cache/crosspair-video/node-00000-of-00003/models/sam3/sam3.pt
+[models] DINO_MODEL: s3://bucket-8713-huanan/code/jwx1416454/pretrained_models/dinov3-vitl16-pretrain-lvd1689m -> /cache/crosspair-video/node-00000-of-00003/models/dinov3-vitl16-pretrain-lvd1689m
+INFO:root:Multiprocessing connection patch for bpo-17560 not applied, not an applicable Python version: 3.11.10 (main, Oct  3 2024, 07:21:51) [GCC 11.2.0]
+INFO:root:List OBS time cost: 0.12 seconds.
+INFO:root:Copy parallel total time cost: 4.77 seconds.
+[models] YOLO11_POSE_CHECKPOINT: s3://bucket-8713-huanan/code/jwx1416454/pretrained_models/yolo/yolo11n-pose.pt -> /cache/crosspair-video/node-00000-of-00003/models/yolo/yolo11n-pose.pt
+[models] INSIGHTFACE_ROOT: s3://bucket-8713-huanan/code/jwx1416454/pretrained_models/insightface -> /cache/crosspair-video/node-00000-of-00003/models/insightface
+INFO:root:Multiprocessing connection patch for bpo-17560 not applied, not an applicable Python version: 3.11.10 (main, Oct  3 2024, 07:21:51) [GCC 11.2.0]
+INFO:root:List OBS time cost: 0.13 seconds.
+INFO:root:Copy parallel total time cost: 0.75 seconds.
+[models] DECA_MODEL_PATH: s3://bucket-8713-huanan/code/jwx1416454/pretrained_models/deca_model.tar -> /cache/crosspair-video/node-00000-of-00003/models/deca_model.tar
+[models] CLIB_CHECKPOINT: s3://bucket-8713-huanan/code/jwx1416454/pretrained_models/CLIB-FIQA/CLIB-FIQA_R50.pth -> /cache/crosspair-video/node-00000-of-00003/models/CLIB-FIQA/CLIB-FIQA_R50.pth
+[models] CLIB_MODEL_ROOT: /home/ma-user/modelarts/user-job-dir/HUAWEI_CrossPairDataset-main/dependencies/CLIB-FIQA -> /cache/crosspair-video/node-00000-of-00003/models/dependencies/CLIB-FIQA
+[models] OFIQ_ROOT: s3://bucket-8713-huanan/code/jwx1416454/pretrained_models/OFIQ_Pytorch/OFIQ_Pytorch -> /cache/crosspair-video/node-00000-of-00003/models/OFIQ_Pytorch
+INFO:root:Multiprocessing connection patch for bpo-17560 not applied, not an applicable Python version: 3.11.10 (main, Oct  3 2024, 07:21:51) [GCC 11.2.0]
+INFO:root:List OBS time cost: 0.26 seconds.
+INFO:root:Copy parallel total time cost: 0.87 seconds.
+[OBS] Stage 1/6 starting: shot_detection
+[OBS] Starting local stage; launcher output: /cache/crosspair-video/node-00000-of-00003/attempts/24cd70c9f51649d3b37e00060b0e0756/01_shot_detection.log
+[OBS] Stage 1/6 failed: shot_detection; exit=2; log=/cache/crosspair-video/node-00000-of-00003/attempts/24cd70c9f51649d3b37e00060b0e0756/01_shot_detection.log
+[OBS upload] Stage checkpoint shot_detection: failed; new/changed files=0
+[OBS] Stage timing: shot_detection; processing=8.918s; upload=0.021s
+[OBS upload] Stage checkpoint final: failed; new/changed files=0
+INFO:root:List OBS time cost: 0.08 seconds.
+INFO:root:Copy parallel total time cost: 0.14 seconds.
+[OBS] Node 0/3 exit=2; local diagnostics=/cache/crosspair-video/node-00000-of-00003/attempts/24cd70c9f51649d3b37e00060b0e0756; OBS=s3://bucket-8713-huanan/code/jwx1416454/20261214_video/crosspair_results_2/video-run001/node-00000-of-00003
+The diag job starts. Please wait. Job id: [20261214210343804232_5d92a72e-1abd-47ce-aa1e-f3e8bcebd5ac], run log file is [ascend_faultdiag_3344.log].
++------------------------------------------------------------------------------------------------------------------------------------------------------------+
+|                                                                Ascend-fd Fault-Diag Report                                                                 |
++--------------+------------+--------------------------------------------------------------------------------------------------------------------------------+
+|   版本信息   |    类型    | 版本                                                                                                                           |
++--------------+------------+--------------------------------------------------------------------------------------------------------------------------------+
+|              | Fault-Diag | 26.1.0.post20260721154651                                                                                                      |
++--------------+------------+--------------------------------------------------------------------------------------------------------------------------------+
+| 根因节点分析 |    类型    | 描述                                                                                                                           |
++--------------+------------+--------------------------------------------------------------------------------------------------------------------------------+
+|              |    说明    | 未诊断出根因节点，故障事件分析将尝试检测全部设备                                                                               |
++--------------+------------+--------------------------------------------------------------------------------------------------------------------------------+
+|              |  根因节点  | ['Unknown Device']                                                                                                             |
+|              |  现象描述  | Plog未查找到有效的日志信息，无法定位根因节点。请保证Plog文件中包含集群Rank信息、Error日志等有效内容。                          |
++--------------+------------+--------------------------------------------------------------------------------------------------------------------------------+
+| 故障事件分析 |    类型    | 描述                                                                                                                           |
++--------------+------------+--------------------------------------------------------------------------------------------------------------------------------+
+| 疑似根因故障 |   状态码   | NORMAL_OR_UNSUPPORTED                                                                                                          |
+|              |  结果描述  | 故障事件分析模块无结果，可能为正常训练或推理作业，无故障发生。如果训练或推理任务异常中断，存在问题无法解决，请联系工程师处理。 |
++--------------+------------+--------------------------------------------------------------------------------------------------------------------------------+
+The diag job is complete.
